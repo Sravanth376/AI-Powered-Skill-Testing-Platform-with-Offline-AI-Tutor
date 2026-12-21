@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Plan — Adaptive Assessment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a1a;
+            --bg-secondary: #111128;
+            --bg-card: rgba(255, 255, 255, 0.04);
+            --bg-card-hover: rgba(255, 255, 255, 0.08);
+            --glass: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #f0f0ff;
+            --text-secondary: #8b8ba7;
+            --text-muted: #5a5a7a;
+            --accent-1: #6366f1;
+            --accent-2: #8b5cf6;
+            --accent-3: #a855f7;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --glow-primary: rgba(99, 102, 241, 0.3);
+            --glow-success: rgba(16, 185, 129, 0.3);
+            --glow-danger: rgba(239, 68, 68, 0.3);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-card: rgba(0, 0, 0, 0.02);
+            --bg-card-hover: rgba(0, 0, 0, 0.05);
+            --glass: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(0, 0, 0, 0.1);
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --glow-primary: rgba(99, 102, 241, 0.15);
+            --glow-success: rgba(16, 185, 129, 0.15);
+            --glow-danger: rgba(239, 68, 68, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 60%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 30%, rgba(99, 102, 241, 0.06) 0%, transparent 50%);
+            animation: bgFloat 20s ease-in-out infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes bgFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0)
+            }
+
+            33% {
+                transform: translate(-2%, 1%)
+            }
+
+            66% {
+                transform: translate(1%, -1%)
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0
+            }
+
+            100% {
+                background-position: 200% 0
+            }
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 10px var(--glow-primary)
+            }
+
+            50% {
+                box-shadow: 0 0 25px var(--glow-primary)
+            }
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 26, 0.8);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 0 24px;
+        }
+
+        [data-theme="light"] .navbar {
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        .navbar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            text-decoration: none;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+            background: var(--bg-card);
+        }
+
+        .nav-link.active {
+            color: var(--accent-1);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .theme-toggle {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: var(--bg-card);
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent-1);
+        }
+
+        .analytics-nav {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 0 24px;
+            overflow-x: auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .analytics-nav::-webkit-scrollbar {
+            height: 0;
+        }
+
+        .analytics-nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 4px;
+        }
+
+        .analytics-tab {
+            padding: 14px 20px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .analytics-tab:hover {
+            color: var(--text-primary);
+            background: var(--bg-card);
+        }
+
+        .analytics-tab.active {
+            color: var(--accent-1);
+            border-bottom-color: var(--accent-1);
+            background: rgba(99, 102, 241, 0.08);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-header {
+            margin-bottom: 36px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .page-title {
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent-1));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-top: 8px;
+        }
+
+        .section {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* AI Banner */
+        .ai-banner {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(139, 92, 246, 0.08));
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 28px;
+            animation: fadeInUp 0.6s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .ai-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent-1);
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        .ai-badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-1);
+            animation: pulseGlow 2s infinite;
+        }
+
+        .ai-summary {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .ai-summary strong {
+            color: var(--text-primary);
+        }
+
+        /* Stats Row */
+        .plan-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .plan-stat {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 18px;
+            text-align: center;
+            transition: all 0.3s;
+            animation: fadeInUp 0.5s ease both;
+        }
+
+        .plan-stat:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-1);
+        }
+
+        .plan-stat-value {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--accent-1);
+        }
+
+        .plan-stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+        }
+
+        /* Priority Matrix */
+        .priority-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .priority-section {
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .priority-section.urgent-imp {
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .priority-section.imp {
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .priority-section.urgent {
+            background: rgba(99, 102, 241, 0.08);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .priority-section.low {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+        }
+
+        .priority-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .priority-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .priority-item-icon {
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .priority-item-text {
+            color: var(--text-secondary);
+        }
+
+        .priority-item-text strong {
+            color: var(--text-primary);
+        }
+
+        /* Daily Schedule */
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .schedule-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s;
+        }
+
+        .schedule-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-1);
+        }
+
+        .schedule-icon {
+            font-size: 28px;
+        }
+
+        .schedule-time {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--accent-1);
+        }
+
+        .schedule-activity {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Weekly Plan */
+        .week-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .week-tab {
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid var(--glass-border);
+            background: var(--bg-card);
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text-secondary);
+        }
+
+        .week-tab:hover {
+            border-color: var(--accent-1);
+            color: var(--text-primary);
+        }
+
+        .week-tab.active {
+            background: rgba(99, 102, 241, 0.15);
+            border-color: var(--accent-1);
+            color: var(--accent-1);
+        }
+
+        .week-content {
+            display: none;
+        }
+
+        .week-content.active {
+            display: block;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .week-header {
+            margin-bottom: 20px;
+        }
+
+        .week-theme {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .week-goal {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .week-meta {
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .week-meta-item {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: var(--bg-card);
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .week-concepts {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 16px;
+            padding: 14px;
+            background: var(--bg-card);
+            border-radius: 10px;
+            border-left: 3px solid var(--accent-1);
+        }
+
+        .day-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .day-row {
+            display: grid;
+            grid-template-columns: 100px 1fr 80px;
+            align-items: center;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid transparent;
+            transition: all 0.2s;
+            gap: 12px;
+        }
+
+        .day-row:hover {
+            border-color: var(--glass-border);
+            background: var(--bg-card-hover);
+        }
+
+        .day-name {
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .day-exercise {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .day-badge {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .day-badge.practice {
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+        }
+
+        .day-badge.project {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+        }
+
+        .day-badge.review {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+        }
+
+        /* Challenges */
+        .challenges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 12px;
+        }
+
+        .challenge-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 20px;
+            transition: all 0.3s;
+            animation: fadeInUp 0.5s ease both;
+        }
+
+        .challenge-card:hover {
+            border-color: var(--accent-1);
+            transform: translateY(-2px);
+        }
+
+        .challenge-card.weak-area {
+            border-left: 3px solid var(--danger);
+        }
+
+        .challenge-topic {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .challenge-text {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .challenge-meta {
+            display: flex;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .challenge-meta span {
+            padding: 2px 8px;
+            background: var(--bg-card-hover);
+            border-radius: 4px;
+        }
+
+        /* Milestones */
+        .milestones-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .milestone-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .milestone-card:hover {
+            border-color: var(--accent-1);
+            transform: translateY(-2px);
+        }
+
+        .milestone-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .milestone-target {
+            font-size: 12px;
+            color: var(--accent-1);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .milestone-goal {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Resources */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+        }
+
+        .resource-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+
+        .resource-card:hover {
+            border-color: var(--accent-1);
+            transform: translateY(-2px);
+        }
+
+        .resource-icon {
+            font-size: 24px;
+        }
+
+        .resource-title {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .resource-type {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .priority-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .challenges-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .day-row {
+                grid-template-columns: 80px 1fr 60px;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="{{ url_for('dashboard') }}" class="logo">◆ AdaptiveExam</a>
+            <div class="nav-links">
+                <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+                <a href="{{ url_for('analytics') }}" class="nav-link active">Analytics</a>
+                <a href="{{ url_for('leaderboard') }}" class="nav-link">Leaderboard</a>
+                <a href="{{ url_for('history') }}" class="nav-link">History</a>
+                <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙</button>
+                <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
+            </div>
+        </div>
+    </nav>
+    <div class="analytics-nav">
+        <div class="analytics-nav-content">
+            <a href="{{ url_for('analytics') }}" class="analytics-tab">📊 Overview</a>
+            <a href="{{ url_for('analytics_performance') }}" class="analytics-tab">📈 Performance</a>
+            <a href="{{ url_for('analytics_progress') }}" class="analytics-tab">📅 Progress</a>
+            <a href="{{ url_for('analytics_topics') }}" class="analytics-tab">📚 Topics</a>
+            <a href="{{ url_for('analytics_recommendations') }}" class="analytics-tab active">💡 Study Plan</a>
+            <a href="{{ url_for('analytics_compare') }}" class="analytics-tab">⚖️ Compare</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">AI-Powered Study Plan</h1>
+            <p class="page-subtitle">Personalized learning roadmap for {% if latest.subject == 'python' %}🐍 Python{%
+                else %}⚙️ C{% endif %}</p>
+        </div>
+
+        <!-- AI Summary Banner -->
+        <div class="ai-banner">
+            <div class="ai-badge"><span class="dot"></span> {{ plan.generated_by }}</div>
+            <div class="ai-summary">{{ plan.summary|safe }}</div>
+        </div>
+
+        <!-- Plan Stats -->
+        <div class="plan-stats">
+            <div class="plan-stat" style="animation-delay:0.1s">
+                <div class="plan-stat-value">{{ plan.stats.current_score }}</div>
+                <div class="plan-stat-label">Current Score</div>
+            </div>
+            <div class="plan-stat" style="animation-delay:0.15s">
+                <div class="plan-stat-value" style="color: var(--success);">{{ plan.stats.target_score }}</div>
+                <div class="plan-stat-label">Target Score</div>
+            </div>
+            <div class="plan-stat" style="animation-delay:0.2s">
+                <div class="plan-stat-value" style="color: var(--warning);">{{ plan.stats.current_accuracy }}%</div>
+                <div class="plan-stat-label">Accuracy</div>
+            </div>
+            <div class="plan-stat" style="animation-delay:0.25s">
+                <div class="plan-stat-value" style="color: var(--accent-2);">{{ plan.stats.total_weekly_hours }}h</div>
+                <div class="plan-stat-label">Weekly Hours</div>
+            </div>
+            <div class="plan-stat" style="animation-delay:0.3s">
+                <div class="plan-stat-value" style="color: var(--danger);">{{ plan.stats.weak_topic_count }}</div>
+                <div class="plan-stat-label">Weak Topics</div>
+            </div>
+            <div class="plan-stat" style="animation-delay:0.35s">
+                <div class="plan-stat-value">{{ plan.tier_label }}</div>
+                <div class="plan-stat-label">Skill Tier</div>
+            </div>
+        </div>
+
+        <!-- Priority Matrix -->
+        {% if plan.priority_matrix.urgent_important or plan.priority_matrix.important_not_urgent or
+        plan.priority_matrix.urgent_not_important %}
+        <div class="section" style="animation-delay:0.3s">
+            <h2 class="section-title">🎯 Priority Matrix</h2>
+            <div class="priority-grid">
+                <div class="priority-section urgent-imp">
+                    <div class="priority-label" style="color: #f87171;">🔴 Do First — Critical</div>
+                    {% for item in plan.priority_matrix.urgent_important %}
+                    <div class="priority-item">
+                        <span class="priority-item-icon">{{ item.icon }}</span>
+                        <div class="priority-item-text"><strong>{{ item.topic }}</strong> — {{ item.action }} <em>({{
+                                item.time }})</em></div>
+                    </div>
+                    {% else %}
+                    <div class="priority-item"><span class="priority-item-text">No critical items — great!</span></div>
+                    {% endfor %}
+                </div>
+                <div class="priority-section imp">
+                    <div class="priority-label" style="color: #fbbf24;">🟡 Schedule — Important</div>
+                    {% for item in plan.priority_matrix.important_not_urgent %}
+                    <div class="priority-item">
+                        <span class="priority-item-icon">{{ item.icon }}</span>
+                        <div class="priority-item-text"><strong>{{ item.topic }}</strong> — {{ item.action }} <em>({{
+                                item.time }})</em></div>
+                    </div>
+                    {% else %}
+                    <div class="priority-item"><span class="priority-item-text">No items to schedule</span></div>
+                    {% endfor %}
+                </div>
+                <div class="priority-section urgent">
+                    <div class="priority-label" style="color: #818cf8;">🟢 Quick Wins</div>
+                    {% for item in plan.priority_matrix.urgent_not_important %}
+                    <div class="priority-item">
+                        <span class="priority-item-icon">{{ item.icon }}</span>
+                        <div class="priority-item-text"><strong>{{ item.topic }}</strong> — {{ item.action }} <em>({{
+                                item.time }})</em></div>
+                    </div>
+                    {% else %}
+                    <div class="priority-item"><span class="priority-item-text">No quick wins identified</span></div>
+                    {% endfor %}
+                </div>
+                <div class="priority-section low">
+                    <div class="priority-label" style="color: var(--text-muted);">⚪ Low Priority</div>
+                    {% for item in plan.priority_matrix.not_urgent_not_important %}
+                    <div class="priority-item">
+                        <span class="priority-item-icon">{{ item.icon }}</span>
+                        <div class="priority-item-text"><strong>{{ item.topic }}</strong> — {{ item.action }}</div>
+                    </div>
+                    {% else %}
+                    <div class="priority-item"><span class="priority-item-text">Nothing here — focus on
+                            priorities</span></div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Daily Schedule -->
+        <div class="section" style="animation-delay:0.4s">
+            <h2 class="section-title">⏰ Recommended Daily Schedule</h2>
+            <div class="schedule-grid">
+                {% for period, info in plan.daily_schedule.items() %}
+                <div class="schedule-card">
+                    <div class="schedule-icon">{{ info.icon }}</div>
+                    <div>
+                        <div class="schedule-time">{{ info.duration }}</div>
+                        <div class="schedule-activity">{{ info.activity }}</div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- 4-Week Plan -->
+        <div class="section" style="animation-delay:0.5s">
+            <h2 class="section-title">📅 4-Week Study Plan</h2>
+            <div class="week-tabs">
+                {% for week in plan.weekly_plan %}
+                <div class="week-tab {% if loop.first %}active{% endif %}" onclick="showWeek({{ loop.index0 }})">
+                    Week {{ week.week }}: {{ week.theme }}
+                </div>
+                {% endfor %}
+            </div>
+
+            {% for week in plan.weekly_plan %}
+            <div class="week-content {% if loop.first %}active{% endif %}" id="week-{{ loop.index0 }}">
+                <div class="week-header">
+                    <div class="week-theme">Week {{ week.week }} — {{ week.theme }}</div>
+                    <div class="week-goal">🎯 {{ week.goal }}</div>
+                    <div class="week-meta">
+                        <span class="week-meta-item">📚 Focus: {{ week.focus_topic }}</span>
+                        <span class="week-meta-item">💻 {{ week.daily_problems }} problems/day</span>
+                        <span class="week-meta-item">🎯 Target: {{ week.target_accuracy }}% accuracy</span>
+                    </div>
+                </div>
+
+                {% if week.key_concepts %}
+                <div class="week-concepts">💡 {{ week.key_concepts }}</div>
+                {% endif %}
+
+                <div class="day-grid">
+                    {% for day in week.days %}
+                    <div class="day-row">
+                        <div class="day-name">{{ day.day }}</div>
+                        <div class="day-exercise">{{ day.exercise }}</div>
+                        <div class="day-badge {{ day.type }}">{{ day.type|capitalize }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Coding Challenges -->
+        {% if plan.coding_challenges %}
+        <div class="section" style="animation-delay:0.6s">
+            <h2 class="section-title">💻 Coding Challenges</h2>
+            <div class="challenges-grid">
+                {% for ch in plan.coding_challenges %}
+                <div class="challenge-card {% if ch.is_weak_area %}weak-area{% endif %}"
+                    style="animation-delay: {{ loop.index * 0.05 }}s">
+                    <div class="challenge-topic">{{ ch.topic }}{% if ch.is_weak_area %} — ⚠️ Weak Area{% endif %}</div>
+                    <div class="challenge-text">{{ ch.challenge }}</div>
+                    <div class="challenge-meta">
+                        <span>⏱️ {{ ch.estimated_time }}</span>
+                        <span>📊 {{ ch.difficulty }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="two-column">
+            <!-- Milestones -->
+            <div class="section" style="animation-delay:0.7s">
+                <h2 class="section-title">🏆 Weekly Milestones</h2>
+                <div class="milestones-row" style="grid-template-columns: 1fr;">
+                    {% for m in plan.milestones %}
+                    <div class="milestone-card">
+                        <div class="milestone-icon">{{ m.icon }}</div>
+                        <div class="milestone-target">{{ m.target }}</div>
+                        <div class="milestone-goal">{{ m.goal }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Resources -->
+            <div class="section" style="animation-delay:0.8s">
+                <h2 class="section-title">📚 Study Resources</h2>
+                <div class="resources-grid" style="grid-template-columns: 1fr;">
+                    {% for res in plan.resources %}
+                    <a href="{{ res.url }}" target="_blank" rel="noopener" class="resource-card">
+                        <div class="resource-icon">{{ res.icon }}</div>
+                        <div>
+                            <div class="resource-title">{{ res.title }}</div>
+                            <div class="resource-type">{{ res.type }}</div>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('analytics-theme', next);
+            document.getElementById('themeBtn').textContent = next === 'dark' ? '🌙' : '☀️';
+        }
+        (function () { const s = localStorage.getItem('analytics-theme') || 'dark'; document.documentElement.setAttribute('data-theme', s); const b = document.getElementById('themeBtn'); if (b) b.textContent = s === 'dark' ? '🌙' : '☀️'; })();
+
+        function showWeek(idx) {
+            document.querySelectorAll('.week-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+            document.querySelectorAll('.week-content').forEach((c, i) => c.classList.toggle('active', i === idx));
+        }
+    </script>
+</body>
+
+</html>

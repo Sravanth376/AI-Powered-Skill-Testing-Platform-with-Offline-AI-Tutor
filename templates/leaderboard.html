@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - Adaptive Exam Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a1a;
+            color: #e2e8f0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 30% 100%, rgba(99, 102, 241, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Nav */
+        .nav {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-brand {
+            font-size: 20px;
+            font-weight: 700;
+            color: #818cf8;
+        }
+
+        .nav-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #818cf8;
+        }
+
+        .nav-links a.active {
+            color: #fbbf24;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 32px 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page-header h1 {
+            font-size: 36px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f59e0b, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            animation: fadeIn 0.5s ease 0.1s backwards;
+        }
+
+        .stat-card .value {
+            font-size: 26px;
+            font-weight: 800;
+            color: #818cf8;
+        }
+
+        .stat-card .label {
+            font-size: 11px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+        }
+
+        /* Podium */
+        .podium {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 16px;
+            margin-bottom: 48px;
+            padding: 20px 0;
+        }
+
+        .podium-spot {
+            text-align: center;
+            border-radius: 18px;
+            padding: 28px 20px;
+            position: relative;
+            min-width: 160px;
+            backdrop-filter: blur(16px);
+            animation: fadeIn 0.5s ease 0.2s backwards;
+        }
+
+        .podium-spot.gold {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(251, 191, 36, 0.1));
+            border: 2px solid rgba(245, 158, 11, 0.4);
+            order: 2;
+            transform: translateY(-24px);
+            box-shadow: 0 8px 32px rgba(245, 158, 11, 0.15);
+        }
+
+        .podium-spot.silver {
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(156, 163, 175, 0.3);
+            order: 1;
+        }
+
+        .podium-spot.bronze {
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(217, 119, 6, 0.3);
+            order: 3;
+        }
+
+        .podium-medal {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .podium-name {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .podium-score {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .podium-spot.gold .podium-score {
+            color: #fbbf24;
+        }
+
+        .podium-spot.silver .podium-score {
+            color: #9ca3af;
+        }
+
+        .podium-spot.bronze .podium-score {
+            color: #d97706;
+        }
+
+        .podium-meta {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        /* Your Rank Banner */
+        .rank-banner {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(129, 140, 248, 0.1));
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 18px;
+            padding: 24px 32px;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            animation: fadeIn 0.5s ease 0.3s backwards;
+        }
+
+        .rank-banner .rank-info h3 {
+            font-size: 12px;
+            color: #a5b4fc;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .rank-banner .rank-info .rank-number {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #818cf8, #c4b5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .rank-banner .rank-stats {
+            display: flex;
+            gap: 32px;
+        }
+
+        .rank-banner .rank-stat-item {
+            text-align: center;
+        }
+
+        .rank-banner .rank-stat-item .rs-value {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .rank-banner .rank-stat-item .rs-label {
+            font-size: 11px;
+            color: #a5b4fc;
+            text-transform: uppercase;
+        }
+
+        /* Rankings Table */
+        .rankings-table-wrapper {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            overflow: hidden;
+            animation: fadeIn 0.5s ease 0.4s backwards;
+        }
+
+        .rankings-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .rankings-table th {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .rankings-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 14px;
+        }
+
+        .rankings-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .rankings-table tr {
+            transition: background 0.2s;
+        }
+
+        .rankings-table tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .rankings-table tr.current-user {
+            background: rgba(99, 102, 241, 0.08);
+            border-left: 3px solid #6366f1;
+        }
+
+        .rank-col {
+            font-weight: 700;
+            font-size: 16px;
+            width: 60px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .user-name {
+            font-weight: 600;
+        }
+
+        .user-username {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .score-badge {
+            font-weight: 700;
+            font-size: 16px;
+            color: #818cf8;
+        }
+
+        .category-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .accuracy-bar {
+            width: 80px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 3px;
+            overflow: hidden;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        .accuracy-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #6ee7b7);
+            border-radius: 3px;
+            transition: width 0.3s;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 24px;
+            color: #64748b;
+        }
+
+        .empty-state .icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .podium {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .podium-spot {
+                order: unset !important;
+                transform: none !important;
+                min-width: 100%;
+            }
+
+            .rank-banner {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+
+            .rank-banner .rank-stats {
+                justify-content: center;
+            }
+
+            .rankings-table th:nth-child(4),
+            .rankings-table td:nth-child(4),
+            .rankings-table th:nth-child(5),
+            .rankings-table td:nth-child(5) {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="nav">
+        <div class="nav-brand">📊 Exam Platform</div>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('analytics') }}">Analytics</a>
+            <a href="{{ url_for('leaderboard') }}" class="active">🏆 Leaderboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>🏆 Global Leaderboard</h1>
+            <p>Top performers ranked by best score</p>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="value">{{ total_users }}</div>
+                <div class="label">Total Players</div>
+            </div>
+            <div class="stat-card">
+                <div class="value">{{ avg_score }}</div>
+                <div class="label">Average Score</div>
+            </div>
+            <div class="stat-card">
+                <div class="value">{{ user_rank.rank if user_rank.rank > 0 else 'N/A' }}</div>
+                <div class="label">Your Rank</div>
+            </div>
+            <div class="stat-card">
+                <div class="value">{{ user_rank.percentile }}%</div>
+                <div class="label">Percentile</div>
+            </div>
+        </div>
+
+        {% if rankings|length >= 3 %}
+        <div class="podium">
+            <div class="podium-spot silver">
+                <div class="podium-medal">🥈</div>
+                <div class="podium-name">{{ rankings[1].full_name }}</div>
+                <div class="podium-score">{{ rankings[1].best_score }}</div>
+                <div class="podium-meta">{{ rankings[1].total_attempts }} attempts · {{ rankings[1].avg_accuracy }}% avg
+                </div>
+            </div>
+            <div class="podium-spot gold">
+                <div class="podium-medal">🥇</div>
+                <div class="podium-name">{{ rankings[0].full_name }}</div>
+                <div class="podium-score">{{ rankings[0].best_score }}</div>
+                <div class="podium-meta">{{ rankings[0].total_attempts }} attempts · {{ rankings[0].avg_accuracy }}% avg
+                </div>
+            </div>
+            <div class="podium-spot bronze">
+                <div class="podium-medal">🥉</div>
+                <div class="podium-name">{{ rankings[2].full_name }}</div>
+                <div class="podium-score">{{ rankings[2].best_score }}</div>
+                <div class="podium-meta">{{ rankings[2].total_attempts }} attempts · {{ rankings[2].avg_accuracy }}% avg
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if user_rank.rank > 0 %}
+        <div class="rank-banner">
+            <div class="rank-info">
+                <h3>Your Position</h3>
+                <div class="rank-number">#{{ user_rank.rank }} of {{ user_rank.total_users }}</div>
+            </div>
+            <div class="rank-stats">
+                <div class="rank-stat-item">
+                    <div class="rs-value">{{ user_rank.best_score }}</div>
+                    <div class="rs-label">Best Score</div>
+                </div>
+                <div class="rank-stat-item">
+                    <div class="rs-value">{{ user_rank.percentile }}%</div>
+                    <div class="rs-label">Percentile</div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if rankings %}
+        <div class="rankings-table-wrapper">
+            <table class="rankings-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>User</th>
+                        <th>Best Score</th>
+                        <th>Category</th>
+                        <th>Accuracy</th>
+                        <th>Attempts</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in rankings %}
+                    <tr class="{{ 'current-user' if r.user_id == current_user_id else '' }}">
+                        <td class="rank-col">
+                            {% if r.rank == 1 %}🥇
+                            {% elif r.rank == 2 %}🥈
+                            {% elif r.rank == 3 %}🥉
+                            {% else %}{{ r.rank }}
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="user-info">
+                                <div class="user-avatar">{{ r.full_name[0]|upper }}</div>
+                                <div>
+                                    <div class="user-name">{{ r.full_name }}{% if r.user_id == current_user_id %}
+                                        (You){% endif %}</div>
+                                    <div class="user-username">@{{ r.username }}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="score-badge">{{ r.best_score }}</span></td>
+                        <td><span class="category-badge">{{ r.rank_icon }} {{ r.rank_category }}</span></td>
+                        <td>
+                            <span class="accuracy-bar"><span class="accuracy-fill"
+                                    style="width: {{ r.avg_accuracy }}%"></span></span>
+                            {{ r.avg_accuracy }}%
+                        </td>
+                        <td>{{ r.total_attempts }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="icon">🏆</div>
+            <h3>No Rankings Yet</h3>
+            <p>Complete an exam to appear on the leaderboard!</p>
+            <a href="{{ url_for('dashboard') }}" style="color: #818cf8; text-decoration: none; font-weight: 600;">Take
+                an Exam →</a>
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>

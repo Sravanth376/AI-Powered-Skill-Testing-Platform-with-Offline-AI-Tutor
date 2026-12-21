@@ -1,0 +1,500 @@
+question_id,level,topic,question,option_a,option_b,option_c,option_d,correct_answer
+E001,easy,basics,Which keyword is used to print output in Python?,echo,print,display,write,B
+E002,easy,datatypes,Which data type is used to store whole numbers in Python?,float,int,str,bool,B
+E003,easy,basics,What symbol is used for comments in Python?,//,#,/*,!,B
+E004,easy,variables,Which of the following is a valid variable name?,2value,value_2,value-2,value 2,B
+E005,easy,datatypes,Which data type stores text data?,int,float,str,list,C
+E006,easy,operators,Which operator is used for addition?,+,*,/,-,A
+E007,easy,basics,What is the correct file extension for Python files?,.pt,.py,.python,.p,B
+E008,easy,datatypes,Which of these is a boolean value?,10,True,True,false,C
+E009,easy,basics,What will print(type(5)) display?,int,<class 'int'>,number,error,B
+E010,easy,variables,What is the output of x=3; print(x)?,3,x,error,none,A
+E011,easy,operators,Which operator is used for multiplication?,+,*,/,%,B
+E012,easy,datatypes,Which data type stores multiple values in one variable?,int,str,list,float,C
+E013,easy,basics,Which function is used to take input from the user?,scan(),input(),read(),get(),B
+E014,easy,operators,Which operator checks equality?,=,==,!=,<=,B
+E015,easy,datatypes,Which of these is a valid list?,(1,2,3),[1,2,3],{1,2,3},<1,2,3>,B
+E016,easy,basics,Python is which type of language?,low-level,assembly,high-level,machine,C
+E017,easy,variables,Which statement assigns value 10 to x?,x==10,x=10,10=x,set x=10,B
+E018,easy,datatypes,Which data type is immutable?,list,set,dict,tuple,D
+E019,easy,basics,Which keyword is used to define a function?,function,def,fun,define,B
+E020,easy,operators,Which operator is used for division?,*,//,/,%,C
+E021,easy,datatypes,"What is the output of type(""Hello"")?",str,<class 'str'>,string,error,B
+E022,easy,basics,Which keyword is used to make decisions?,loop,if,def,break,B
+E023,easy,loops,Which loop runs a fixed number of times?,while,for,do-while,repeat,B
+E024,easy,loops,Which loop runs while a condition is true?,for,while,repeat,if,B
+E025,easy,operators,Which operator gives remainder?,/,%,//,*,B
+E026,easy,basics,Which keyword is used to stop a loop?,exit,stop,break,end,C
+E027,easy,datatypes,Which of these is a tuple?,[1,2],(1,2),{1,2},<1,2>,B
+E028,easy,basics,What is the output of print(2+3)?,23,5,2+3,error,B
+E029,easy,strings,Which symbol is used for strings?,@,#,,%,C
+E030,easy,strings,"What is the output of len(""Python"")?",5,6,7,error,B
+E031,easy,lists,Which method adds an item to a list?,add(),insert(),append(),push(),C
+E032,easy,lists,What is the index of first element in a list?,1,0,-1,depends, B
+E033,easy,basics,Python code blocks are defined using?,brackets,indentation,parentheses,quotes,B
+E034,easy,operators,Which operator is used for power?,^,**,%,//,B
+E035,easy,basics,Which keyword is used to exit a function?,stop,break,return,end,C
+E036,easy,datatypes,Which data type stores key-value pairs?,list,tuple,dict,set,C
+E037,easy,basics,What will print(True and False) output?,True,False,error,none,B
+E038,easy,basics,Which keyword is used to start a class?,object,class,def,struct,B
+E039,easy,strings,Which method converts string to lowercase?,lower(),down(),small(),low(),A
+E040,easy,lists,Which method removes last item from list?,remove(),delete(),pop(),clear(),C
+E041,easy,basics,Which keyword is used to handle errors?,try,catch,error,handle,A
+E042,easy,basics,Which block always runs in exception handling?,try,except,finally,raise,C
+E043,easy,operators,What is the output of 10//3?,3.3,3,4,error,B
+E044,easy,basics,Which keyword creates an infinite loop?,for,while,loop,repeat,B
+E045,easy,strings,Which operator joins strings?,+,*,&,%,A
+E046,easy,basics,Which keyword is used to import a module?,include,require,import,use,C
+E047,easy,lists,Which function returns number of elements in list?,count(),size(),len(),length(),C
+E048,easy,basics,Python follows which execution?,top-down,bottom-up,random,parallel,A
+E049,easy,basics,Which keyword checks multiple conditions?,elif,else,ifelse,switch,A
+E050,easy,datatypes,What is the output of bool(0)?,True,False,0,error,B
+E051,easy,basics,Which function converts input to integer?,int(),str(),float(),bool(),A
+E052,easy,datatypes,Which value represents False in Python?,0,1,-1,False,A
+E053,easy,basics,What is the output of print(5 > 3)?,True,False,5,Error,A
+E054,easy,variables,Which statement assigns string Hello to x?,x=Hello,"x=""Hello""",Hello=x,str(x),B
+E055,easy,loops,Which loop is best when number of iterations is unknown?,for,while,repeat,do-while,B
+E056,easy,strings,"What is the output of ""Hi""*3?",Hi3,HiHiHi,Error,Hi*3,B
+E057,easy,lists,Which list index accesses last element?,0,1,-1,length-1,C
+E058,easy,basics,Which keyword is used to skip current loop iteration?,stop,pass,skip,continue,D
+E059,easy,operators,What is the output of 4**2?,6,8,16,Error,C
+E060,easy,datatypes,Which function checks data type?,datatype(),typeof(),type(),check(),C
+E061,easy,basics,Which keyword does nothing and moves to next line?,pass,break,continue,skip,A
+E062,easy,strings,Which method removes spaces from start and end?,strip(),trim(),cut(),remove(),A
+E063,easy,lists,Which method removes specific element?,pop(),remove(),delete(),clear(),B
+E064,easy,basics,Which function converts number to string?,str(),int(),float(),bool(),A
+E065,easy,datatypes,Which data type stores True or False?,int,str,bool,list,C
+E066,easy,basics,What is the output of print(len([1,2,3]))?,2,3,4,Error,B
+E067,easy,operators,Which operator checks not equal?,==,!=,<=,>=,B
+E068,easy,basics,Which keyword raises an exception?,error,throw,raise,except,C
+E069,easy,strings,Which index accesses first character?,1,-1,0,length,A
+E070,easy,basics,Python is case sensitive?,Yes,No,Sometimes,Depends,A
+E071,easy,loops,What is the output of for i in range(2): print(i)?,0 1,1 2,0 1 2,Error,A
+E072,easy,lists,What does clear() do?,Deletes list,Removes last item,Empties list,Sorts list,C
+E073,easy,basics,Which keyword is used for multiple exceptions?,try,except,finally,raise,B
+E074,easy,datatypes,Which of these is a set?,[1,2],(1,2),{1,2},{},C
+E075,easy,operators,What is the output of 10%4?,2,3,4,Error,A
+E076,easy,basics,Which keyword is used to stop program execution?,exit,break,stop,terminate,A
+E077,easy,strings,What does upper() do?,Lowercase text,Uppercase text,Reverse text,Remove spaces,B
+E078,easy,lists,Which function sorts a list?,order(),arrange(),sort(),sorted(),C
+E079,easy,basics,Which keyword checks condition first?,if,for,while,def,A
+E080,easy,datatypes,What is the type of None?,none,<class 'NoneType'>,null,void,B
+E081,easy,basics,Which keyword defines anonymous function?,lambda,def,fun,anon,A
+E082,easy,operators,What is the output of 5<=5?,True,False,Error,None,A
+E083,easy,basics,Which keyword is used to load packages?,use,import,include,require,B
+E084,easy,lists,Which function finds maximum value?,max(),top(),highest(),big(),A
+E085,easy,strings,Which method replaces text?,swap(),replace(),change(),modify(),B
+E086,easy,basics,Which keyword is used to delete variable?,remove,delete,del,clear,C
+E087,easy,datatypes,Which data type allows duplicates?,set,dict,list,tuple,C
+E088,easy,basics,What is output of print(bool(1))?,False,True,1,Error,B
+E089,easy,lists,Which operator repeats list?,+,*,&,%,B
+E090,easy,basics,Which keyword defines block in Python?,{},(),indentation,[],C
+E091,easy,operators,What is output of 7//2?,3.5,3,4,Error,B
+E092,easy,basics,Which keyword handles errors?,try,handle,catch,error,A
+E093,easy,strings,What does split() return?,string,list,tuple,set,B
+E094,easy,basics,Which keyword creates function?,def,fun,function,create,A
+E095,easy,lists,Which function gives minimum value?,min(),small(),low(),least(),A
+E096,easy,basics,Which keyword checks false condition?,if,else,elif,unless,B
+E097,easy,operators,Which operator performs logical AND?,&&,and,&,AND,B
+E098,easy,basics,Which function prints memory address?,id(),ref(),addr(),mem(),A
+E099,easy,datatypes,What is type of [1,2,3]?,tuple,list,set,dict,B
+E100,easy,basics,Which keyword is used to end loop early?,stop,exit,break,pass,C
+I101,intermediate,functions,What is returned by a function if no return statement is used?,0,Empty string,None,Error,C
+I102,intermediate,functions,Which feature allows a function to accept variable number of arguments?,default args,keyword args,*args,lambda,C
+I103,intermediate,functions,Which symbol is used for keyword arguments?,*,**,->,@,B
+I104,intermediate,scope,Which keyword allows modifying a global variable inside a function?,global,nonlocal,extern,static,A
+I105,intermediate,lists,What is the output of len([1,[2,3],[4,5]])?,2,3,4,5,B
+I106,intermediate,lists,What does list slicing nums[::-1] do?,Sort list,Reverse list,Copy list,Error,B
+I107,intermediate,strings,"What does ""python"".count('o') return?",0,1,2,Error,B
+I108,intermediate,dictionaries,Which method safely retrieves a value without error?,fetch(),get(),read(),value(),B
+I109,intermediate,dictionaries,What happens if a key does not exist and dict[key] is used?,Returns None,Adds key,Raises KeyError,Returns 0,C
+I110,intermediate,loops,How many times does this run: for i in range(2,10,2)?,3,4,5,6,B
+I111,intermediate,functions,Which argument must appear after positional arguments?,default,keyword,variable,lambda,B
+I112,intermediate,tuples,Why are tuples faster than lists?,They are smaller,They are immutable,They use cache,They are sorted,B
+I113,intermediate,lists,What is the output of [1,2]*3?,[1,2,3],[1,2,1,2,1,2],[3,6],Error,B
+I114,intermediate,strings,Which method checks string ending?,ends(),finish(),endswith(),last(),C
+I115,intermediate,files,Which mode creates file if not exists and writes?,r,w,a,x,B
+I116,intermediate,files,What does readlines() return?,String,List of strings,Tuple,Iterator,B
+I117,intermediate,exceptions,Which block executes only when error occurs?,try,except,else,finally,B
+I118,intermediate,exceptions,Which keyword manually triggers an exception?,error,throw,raise,assert,C
+I119,intermediate,scope,Which scope is checked last for variable lookup?,local,enclosed,global,built-in,D
+I120,intermediate,functions,What is a recursive function?,Function inside class,Function calling itself,Anonymous function,Inline function,B
+I121,intermediate,lists,What does enumerate() return?,Index only,Value only,Index and value,List,C
+I122,intermediate,strings,"What is the output of ""a",b,"c"".split(""",")?,String,List,Tuple,Set,B
+I123,intermediate,dictionaries,Which method removes and returns a key-value pair?,delete(),remove(),pop(),discard(),C
+I124,intermediate,loops,What keyword skips remaining loop body?,pass,skip,continue,break,C
+I125,intermediate,functions,What is the output of lambda x: x+2 when x=3?,3,5,Error,None,B
+I126,intermediate,lists,Which function creates shallow copy of list?,copy(),clone(),duplicate(),replicate(),A
+I127,intermediate,strings,What does find() return if substring not found?,-1,0,None,Error,A
+I128,intermediate,files,Which function closes a file?,end(),stop(),close(),exit(),C
+I129,intermediate,exceptions,Which block always executes?,try,except,else,finally,D
+I130,intermediate,functions,Which allows passing function as argument?,recursion,first-class functions,decorators,inheritance,B
+I131,intermediate,lists,What happens if pop() is called on empty list?,Returns None,Adds element,Error,Ignores,C
+I132,intermediate,strings,Which method checks alphanumeric characters?,isalnum(),isdigit(),isalpha(),check(),A
+I133,intermediate,scope,Which keyword accesses enclosing scope?,global,outer,nonlocal,static,C
+I134,intermediate,dictionaries,What does items() return?,Keys,Values,Key-value pairs,Index,C
+I135,intermediate,loops,What is the output of range(5)?,[1..5],[0..4],[0..5],Error,B
+I136,intermediate,functions,What is the purpose of * in function parameters?,Multiplication,Pointer,Variable arguments,Comments,C
+I137,intermediate,strings,Which method converts first letter uppercase?,upper(),capitalize(),title(),swapcase(),B
+I138,intermediate,lists,Which removes all elements from list?,remove(),clear(),del,pop(),B
+I139,intermediate,files,Which mode appends data to file?,r,w,a,x,C
+I140,intermediate,exceptions,What happens if exception is not handled?,Ignored,Program stops,Logged automatically,Converted,B
+I141,intermediate,functions,What is function overloading in Python?,Multiple functions same name,Not supported,Using decorators,Using lambda,B
+I142,intermediate,lists,Which returns sorted copy without modifying list?,sort(),order(),sorted(),arrange(),C
+I143,intermediate,strings,What does strip() remove?,All spaces,Leading/trailing spaces,Newlines only,Tabs only,B
+I144,intermediate,dictionaries,Which method removes all items?,clear(),delete(),popall(),reset(),A
+I145,intermediate,loops,What keyword stops loop completely?,pass,continue,exit,break,D
+I146,intermediate,functions,What does **kwargs represent?,List,Tuple,Dictionary,Set,C
+I147,intermediate,strings,Which method swaps cases?,swapcase(),invert(),reverse(),toggle(),A
+I148,intermediate,files,Which function opens file?,file(),open(),load(),read(),B
+I149,intermediate,exceptions,Which keyword tests condition and raises error?,raise,assert,try,check,B
+I150,intermediate,functions,Which allows nested functions?,Python supports,Python denies,Needs library,Needs class,A
+I151,intermediate,functions,What is the output of def f(x,y=2): return x*y; f(3)?,3,5,6,Error,C
+I152,intermediate,functions,Which argument must always be passed by position?,default,keyword,positional,variable,C
+I153,intermediate,lists,What is the result of list(range(3,9,3))?,[3,6],[3,6,9],[0,3,6],[6,9],A
+I154,intermediate,strings,What does hello world"".title() return?",Hello world,Hello World,HELLO WORLD,hello World,B
+I155,intermediate,dictionaries,"What is returned by dict.get(""x""",5) if key missing?,None,0,Error,5,D
+I156,intermediate,loops,How many iterations: for i in range(10,0,-3)?,3,4,5,6,B
+I157,intermediate,lists,What is the output of [i for i in range(5) if i%2==0]?,[1,3],[0,2,4],[2,4],[0,1,2],B
+I158,intermediate,functions,What is returned by a recursive function without base case?,None,Infinite loop,RecursionError,0,C
+I159,intermediate,scope,What is LEGB rule used for?,Loop execution,Exception handling,Variable lookup,Memory allocation,C
+I160,intermediate,strings,Which method checks if string starts with text?,starts(),startswith(),begin(),prefix(),B
+I161,intermediate,lists,What does copy() create?,Deep copy,Shallow copy,Reference,Backup,B
+I162,intermediate,dictionaries,Which operation updates existing key value?,add(),insert(),assignment,append(),C
+I163,intermediate,files,Which method reads one line at a time?,read(),readline(),readlines(),next(),B
+I164,intermediate,exceptions,What happens when multiple except blocks exist?,First always runs,All run,Matching one runs,Error,C
+I165,intermediate,functions,Which allows unpacking arguments?,*,**,both *,**,none,C
+I166,intermediate,lists,"What is the output of list(""abc"")?","[""abc""]","[""a""",b,c],"(""a""",b,c),Error,B
+I167,intermediate,strings,What does join() expect as argument?,String,List of strings,Integer,Tuple,B
+I168,intermediate,loops,What is the result of break inside nested loop?,Stops inner loop only,Stops all loops,Skips iteration,Error,A
+I169,intermediate,dictionaries,Which method returns view object?,keys(),values(),items(),All,D
+I170,intermediate,functions,What is a higher-order function?,Function in class,Function returning function,Function taking function,both b and c,D
+I171,intermediate,lists,What happens if index out of range is accessed?,Returns None,Adds element,IndexError,Ignores,C
+I172,intermediate,strings,Which method removes specified prefix?,strip(),lstrip(),removeprefix(),cut(),C
+I173,intermediate,files,Which mode opens file for read and write?,r,w,r+,a+,C
+I174,intermediate,exceptions,What is exception chaining?,Multiple excepts,Nested try,Linked exceptions,Ignored errors,C
+I175,intermediate,functions,What does map() return in Python 3?,List,Tuple,Iterator,Set,C
+I176,intermediate,lists,Which converts iterable to list?,list(),tuple(),set(),dict(),A
+I177,intermediate,strings,"What is output of ""10"".isdigit()?",True,False,Error,None,A
+I178,intermediate,loops,What does else after loop mean?,Always executes,Runs if loop ends normally,Runs on break,Error,B
+I179,intermediate,dictionaries,"What is output of len({""a"":1",b:2})?,1,2,3,Error,B
+I180,intermediate,functions,What is closure?,Nested loop,Inner function remembers outer variables,Recursive function,Decorator,B
+I181,intermediate,lists,What does sorted() return?,None,New list,Same list,Iterator,B
+I182,intermediate,strings,Which method checks numeric characters?,isdigit(),isalnum(),isdecimal(),both a and c,D
+I183,intermediate,files,Which keyword ensures file is closed?,close,with,try,finally,B
+I184,intermediate,exceptions,What does finally block do?,Handles error,Executes always,Runs on success only,Stops program,B
+I185,intermediate,functions,What happens if mutable default argument is used?,Safe,Creates new copy each call,Shared between calls,Error,C
+I186,intermediate,lists,Which creates deep copy?,copy(),slice(),deepcopy(),clone(),C
+I187,intermediate,strings,"What is the output of ""abc"".find(""d"")?",-1,0,None,Error,A
+I188,intermediate,loops,Which loop is best for iterables?,while,do-while,for,repeat,C
+I189,intermediate,dictionaries,Which checks key existence?,has(),in,exists(),find(),B
+I190,intermediate,functions,What is partial function?,Half executed,Pre-filled arguments,Recursive call,Anonymous function,B
+I191,intermediate,lists,Which operator merges lists?,+,*,&,extend,B
+I192,intermediate,strings,Which method formats strings?,format(),shape(),design(),style(),A
+I193,intermediate,files,Which function writes data to file?,put(),write(),append(),send(),B
+I194,intermediate,exceptions,Which keyword catches multiple exceptions?,except,try,raise,handle,A
+I195,intermediate,functions,What does filter() return?,List,Tuple,Iterator,Boolean,C
+I196,intermediate,lists,What is output of [1,2,3]==[1,2,3]?,True,False,Error,None,A
+I197,intermediate,strings,Which method checks whitespace?,isspace(),isblank(),isnull(),empty(),A
+I198,intermediate,loops,What is infinite loop condition?,False condition,True condition,Empty loop,Error,B
+I199,intermediate,dictionaries,What does popitem() remove?,First item,Last inserted item,Random item,Key only,B
+I200,intermediate,functions,What is purpose of docstring?,Comment code,Document function,Print help,Store metadata,B
+H201,hard,comprehensions,What is the output of {x:x*x for x in range(3)}?,{0,1,4},{0:0,1:1,2:4},{1:1,2:4},{0:1,1:4},B
+H202,hard,scope,What is the output of x=10; def f(): x=5; return x; f()?,10,5,Error,None,B
+H203,hard,functions,What does * operator do in function call?,Multiplication,Unpacking arguments,Pointers,Iteration,B
+H204,hard,lambda,Which is a valid lambda function?,lambda x,y: x+y,lambda(x,y):x+y,lambda x,y -> x+y,lambda x,y = x+y,A
+H205,hard,oops,What is method overriding?,Same method name different class,Same method different parameters,Multiple inheritance,Method overloading,A
+H206,hard,lists,What is output of [[0]*3]*2?,[[0,0,0],[0,0,0]] with shared rows,[[0,0,0],[0,0,0]] independent rows,Error,[0,0,0,0,0,0],A
+H207,hard,functions,What is returned by map() in Python 3?,List,Tuple,Iterator,Set,C
+H208,hard,exceptions,What happens if finally block has return?,Overrides try return,Ignored,Error,Depends,A
+H209,hard,oops,What does super() do?,Calls parent constructor only,Access parent methods,Creates object,Deletes parent,B
+H210,hard,strings,What is the output of ''.join(['a','b','c'])?,abc,['a','b','c'],Error,a b c,A
+H211,hard,modules,Where are imported modules stored?,stack,heap,sys.modules,globals(),C
+H212,hard,scope,What keyword accesses enclosing scope variable?,global,outer,nonlocal,static,C
+H213,hard,lists,Which creates a shallow copy?,copy(),deepcopy(),clone(),assign,A
+H214,hard,oops,What is MRO?,Method Runtime Order,Memory Resolution Order,Method Resolution Order,Module Resolution Order,C
+H215,hard,functions,What happens if mutable object is default argument?,New copy created,Shared across calls,Error,Ignored,B
+H216,hard,comprehensions,What is output of [i for i in range(3) for j in range(2)]?,[0,1,2],[0,0,1,1,2,2],[0,1,0,1,0,1],Error,B
+H217,hard,exceptions,What is raised when recursion exceeds limit?,RuntimeError,RecursionError,StackError,OverflowError,B
+H218,hard,oops,Which supports multiple inheritance?,Java,C++,Python,All,C
+H219,hard,functions,What does functools.partial do?,Split function,Pre-fill arguments,Delay execution,Clone function,B
+H220,hard,lists,What is output of list(zip([1,2],[3,4]))?,[(1,3),(2,4)],[1,3,2,4],[[1,2],[3,4]],Error,A
+H221,hard,strings,What does encode() return?,String,Integer,Bytes,Boolean,C
+H222,hard,modules,What happens on circular imports?,Always error,Always safe,May partially load modules,Ignored,C
+H223,hard,scope,What is searched first in LEGB?,Local,Enclosing,Global,Built-in,A
+H224,hard,functions,What is decorator?,Function modifying function,Loop wrapper,Class instance,Module,A
+H225,hard,oops,What happens if child does not call super().__init__()?,Error,Parent init skipped,Parent forced,Depends,B
+H226,hard,lists,Which removes duplicates while preserving order?,set(),dict.fromkeys(),list(),tuple(),B
+H227,hard,exceptions,What does raise without argument do?,Creates new exception,Re-raises last exception,Ignored,Stops program,B
+H228,hard,strings,"What is output of f""{3+2}""?",5,3+2,Error,None,A
+H229,hard,modules,Which file runs on module execution?,__main__,__init__,__run__,__exec__,A
+H230,hard,functions,What is closure?,Function with memory,Recursive function,Lambda function,Decorator,A
+H231,hard,lists,What is output of [1,2,3] is [1,2,3]?,True,False,Depends,Error,B
+H232,hard,exceptions,What is custom exception?,Built-in error,User-defined exception,Runtime error,Syntax error,B
+H233,hard,oops,What keyword prevents inheritance?,final,private,sealed,None,D
+H234,hard,functions,Which supports lazy evaluation?,map(),list(),tuple(),set(),A
+H235,hard,strings,What does repr() return?,Readable string,Official string representation,Bytes,Object,B
+H236,hard,modules,Which import avoids name clash?,import module,from module import *,as alias,relative import,C
+H237,hard,lists,Which method modifies list in place?,sorted(),sort(),copy(),slice(),B
+H238,hard,exceptions,What is AssertionError?,Syntax error,Logic error raised by assert,Type error,Runtime error,B
+H239,hard,functions,What does yield do?,Return value,Pause function,Exit loop,Create thread,B
+H240,hard,oops,What is abstract method?,Method without body,Private method,Static method,Overridden method,A
+H241,hard,lists,What happens when slicing exceeds length?,Error,None,Empty list,Stops safely,D
+H242,hard,strings,What does casefold() do?,Uppercase,Lowercase aggressive,Swap case,Title case,B
+H243,hard,modules,What does __all__ control?,Exported names,Imported modules,Execution order,Scope,A
+H244,hard,functions,What is tail recursion?,Recursive call at end,Infinite recursion,Loop replacement,Decorator,A
+H245,hard,lists,Which is faster for membership test?,list,tuple,set,all same,C
+H246,hard,exceptions,What does try-except-else mean?,Else always runs,Else runs if no exception,Else runs on error,Else ignored,B
+H247,hard,oops,What is composition?,Class inheritance,Object contains another object,Method chaining,Polymorphism,B
+H248,hard,functions,What is callable() used for?,Check function,Execute function,Check if object callable,Decorate,C
+H249,hard,strings,What does splitlines() return?,String,List,Tuple,Iterator,B
+H250,hard,modules,Which loads module only once?,import,exec,eval,load,A
+H251,hard,comprehensions,What is the output of {i for i in [1,2,2,3]}?,[1,2,3],{1,2,3},{1,2,2,3},Error,B
+H252,hard,scope,What is the effect of nonlocal keyword?,Access global variable,Modify enclosing scope variable,Create local variable,Delete variable,B
+H253,hard,functions,What does inspect.signature() provide?,Function output,Parameter details,Docstring,Bytecode,B
+H254,hard,lambda,Which limitation applies to lambda?,No parameters,Single expression only,No return,No arguments,B
+H255,hard,oops,What is diamond problem?,Multiple constructors,Multiple inheritance ambiguity,Method hiding,Memory leak,B
+H256,hard,lists,What is the result of list slicing a[::2]?,Odd indexes,Even indexes,Reverse list,Copy list,B
+H257,hard,functions,What is the output type of generator expression?,List,Tuple,Iterator,Set,C
+H258,hard,exceptions,Which exception is raised for invalid type operation?,IndexError,TypeError,KeyError,ValueError,B
+H259,hard,oops,What does isinstance(obj, Class) check?,Exact type,Subclass match,Object memory,Object id,B
+H260,hard,modules,What is relative import based on?,Project root,Current file location,PYTHONPATH,sys.path,B
+H261,hard,strings,What is the output of bytes('A','utf-8')?,A,b'A',65,Error,B
+H262,hard,functions,What does functools.lru_cache do?,Cache function results,Delay execution,Parallel execution,Log output,A
+H263,hard,lists,Which operation has O(1) average time in set?,Iteration,Index access,Membership test,Sorting,C
+H264,hard,exceptions,What is ValueError raised for?,Wrong type,Invalid value,Missing key,Index overflow,B
+H265,hard,oops,What is polymorphism?,Single behavior,Multiple forms of method,Multiple inheritance,Method hiding,B
+H266,hard,functions,What happens if yield is replaced by return in generator?,Same behavior,Stops iteration,Returns list,Error,B
+H267,hard,lists,What is output of sum([[1,2],[3,4]],[])? ,[1,2,3,4],[10],[1,2][3,4],Error,A
+H268,hard,strings,What does translate() use?,Regex,Mapping table,Substring,List,B
+H269,hard,modules,What does reload(module) do?,Reinstall module,Re-import module,Clear cache,Delete module,B
+H270,hard,functions,Which supports function annotations?,Python 2,Python 3,None,Only decorators,B
+H271,hard,lists,What is the effect of del a[:]?,Delete reference,Clear list,Delete copy,Error,B
+H272,hard,exceptions,What is SystemExit?,Runtime error,Program termination signal,User exception,Ignored exception,B
+H273,hard,oops,What is __slots__ used for?,Speed execution,Restrict attributes and save memory,Hide variables,Force inheritance,B
+H274,hard,functions,What does callable(obj) return?,Call result,True if callable,Object type,Memory address,B
+H275,hard,strings,What is output of ord('A')?,A,65,97,Error,B
+H276,hard,modules,Which module manages virtual environments?,pip,venv,sys,os,B
+H277,hard,lists,Which is mutable?,tuple,set,frozenset,str,B
+H278,hard,exceptions,What is KeyboardInterrupt?,Hardware fault,User interrupt,OS error,Ignored,B
+H279,hard,oops,What does __init__ return?,Object,None,Boolean,Error,B
+H280,hard,functions,What is currying?,Partial function application,Loop unrolling,Recursion,Inlining,A
+H281,hard,lists,What happens if you modify list during iteration?,Always safe,Undefined behavior,RuntimeError,Ignored,B
+H282,hard,strings,What does partition() return?,String,Tuple of three parts,List,Iterator,B
+H283,hard,modules,What does sys.path contain?,Running processes,Module search paths,Environment variables,Installed packages,B
+H284,hard,functions,What is decorator stacking?,Multiple decorators on one function,Recursive decorator,Class decorator,Decorator inheritance,A
+H285,hard,lists,Which method returns iterator?,iter(),next(),enumerate(),all,C
+H286,hard,exceptions,What does BaseException represent?,All exceptions root,Only system errors,User errors only,Ignored,A
+H287,hard,oops,What is method resolution order used for?,Memory allocation,Inheritance lookup,Speed optimization,Security,B
+H288,hard,functions,"What does __name__ == ""__main__"" check?",Module name,Script execution,Function call,Class load,B
+H289,hard,strings,"What does r""\\n"" represent?",Newline,Literal \n,Tab,Error,B
+H290,hard,modules,What does pkgutil help with?,Package discovery,File handling,Networking,Compilation,A
+H291,hard,lists,Which produces Cartesian product?,zip(),map(),itertools.product(),enumerate(),C
+H292,hard,exceptions,What is UnboundLocalError?,Missing variable,Scope assignment error,Type mismatch,Index error,B
+H293,hard,oops,What does @property do?,Create attribute,Control getter/setter,Make method static,Override method,B
+H294,hard,functions,What does __call__ enable?,Object callable,Object creation,Method override,Inheritance,A
+H295,hard,strings,"What is output of ""ß"".upper()?",SS,ß,ẞ,Error,C
+H296,hard,modules,Which handles command-line arguments?,sys.argv,argparse,os.args,both A and B,D
+H297,hard,lists,What is time complexity of list append?,O(n),O(log n),O(1) amortized,O(1) worst-case,C
+H298,hard,exceptions,What does with statement ensure?,Locking,Resource cleanup,Thread safety,Exception ignore,B
+H299,hard,oops,What is duck typing?,Type inheritance,Behavior-based typing,Static typing,Runtime casting,B
+H300,hard,functions,What does help() use?,Docstrings,Comments,Type hints,Bytecode,A
+A301,advanced,decorators,What is the main purpose of functools.wraps?,Speed up decorators,Preserve metadata,Handle exceptions,Enable recursion,B
+A302,advanced,iterators,Which method makes an object an iterator?,__iter__ only,__next__ only,Both __iter__ and __next__,__call__,C
+A303,advanced,generators,What happens when generator function ends?,Returns None,Stops iteration silently,Raises StopIteration,Restarts generator,C
+A304,advanced,context_managers,Which method is called when entering context?,__start__,__enter__,__open__,__begin__,B
+A305,advanced,context_managers,Which method runs on exiting context?,__exit__,__close__,__end__,__stop__,A
+A306,advanced,memory,What does reference counting track?,Object size,Object references,Stack frames,Heap blocks,B
+A307,advanced,exceptions,What does exception chaining use?,raise,raise from,try-except,assert,B
+A308,advanced,decorators,What order are stacked decorators applied?,Top to bottom,Bottom to top,Random,Parallel,B
+A309,advanced,iterators,What does iter(callable, sentinel) do?,Creates list,Stops at sentinel,Repeats callable infinitely,Raises error,B
+A310,advanced,generators,Which keyword delegates to another generator?,yield,return,send,yield from,D
+A311,advanced,memory,What module controls garbage collection?,sys,os,gc,inspect,C
+A312,advanced,exceptions,What is the base class of all exceptions?,Error,BaseException,Exception,Object,B
+A313,advanced,decorators,What type of decorator modifies class behavior?,Function decorator,Method decorator,Class decorator,Static decorator,C
+A314,advanced,iterators,What happens if __next__ is not defined?,Iterator still works,TypeError on iteration,Returns None,Infinite loop,B
+A315,advanced,generators,What does send(value) do to generator?,Restarts generator,Sends value to yield,Closes generator,Throws exception,B
+A316,advanced,context_managers,What does contextlib.suppress do?,Suppress all errors,Suppress specified exceptions,Log errors,Retry block,B
+A317,advanced,memory,What causes reference cycle?,Mutual references,Large objects,Immutable objects,Local variables,A
+A318,advanced,exceptions,Which block runs even if return is executed?,try,except,else,finally,D
+A319,advanced,decorators,What is a parameterized decorator?,Decorator with arguments,Multiple decorators,Recursive decorator,Class decorator,A
+A320,advanced,iterators,What does next(it, default) return when exhausted?,Error,StopIteration,default,None,C
+A321,advanced,generators,What is generator reentrancy?,Multiple yield points,Resume after yield,Calling generator twice,Parallel execution,C
+A322,advanced,context_managers,Which module helps create context managers?,with,contextlib,functools,inspect,B
+A323,advanced,memory,What does gc.collect() do?,Delete variables,Force garbage collection,Clear cache,Free stack,B
+A324,advanced,exceptions,What does __cause__ store?,Original exception,Chained exception,System error,Message,B
+A325,advanced,decorators,What does @staticmethod remove?,self parameter,cls parameter,Return value,Inheritance,A
+A326,advanced,iterators,Which protocol supports lazy evaluation?,Iterable protocol,Iterator protocol,Sequence protocol,Mapping protocol,B
+A327,advanced,generators,What happens if generator raises exception?,Ignored,Propagates to caller,Restarts,Stops silently,B
+A328,advanced,context_managers,What does __exit__ return True indicate?,Retry block,Suppress exception,Close context,Log error,B
+A329,advanced,memory,What is memory leak in Python?,Unreachable objects,Objects not freed,Stack overflow,Slow execution,B
+A330,advanced,exceptions,Which exception is raised on invalid encoding?,UnicodeError,ValueError,TypeError,EncodeError,A
+A331,advanced,decorators,What is monkey patching?,Runtime code change,Decorator stacking,Method override,Class inheritance,A
+A332,advanced,iterators,What does itertools.chain do?,Zip iterables,Flatten iterables,Repeat values,Group elements,B
+A333,advanced,generators,What does close() do to generator?,Restart,Raise GeneratorExit,Ignore call,Return value,B
+A334,advanced,context_managers,Which context manager handles files?,open,file(),io.open,with open,B
+A335,advanced,memory,What does weakref prevent?,Garbage collection,Reference cycles,Object deletion,Strong references,D
+A336,advanced,exceptions,What does finally guarantee?,Error handling,Execution always,Return override,Logging,B
+A337,advanced,decorators,What is decorator order significance?,Affects execution order,Affects syntax only,No effect,Compile-time only,A
+A338,advanced,iterators,What does itertools.islice do?,Slice iterator,Sort iterator,Reverse iterator,Group iterator,A
+A339,advanced,generators,What is coroutine in Python?,Thread-like generator,Async function,Generator using send,Future,C
+A340,advanced,context_managers,Which keyword defines async context manager?,with,async,async with,await,C
+A341,advanced,memory,What does __del__ represent?,Destructor,Constructor,Finalizer hint,Garbage hook,C
+A342,advanced,exceptions,Which exception stops iteration?,StopIteration,IndexError,KeyError,IterationError,A
+A343,advanced,decorators,What does @classmethod receive?,self,cls,object,module,B
+A344,advanced,iterators,Which built-in converts iterable to iterator?,iter(),next(),list(),tuple(),A
+A345,advanced,generators,What does throw() do?,Send value,Inject exception,Close generator,Restart,B
+A346,advanced,context_managers,What does contextlib.ExitStack manage?,Single context,Multiple contexts,Threads,Processes,B
+A347,advanced,memory,What does PyObject_HEAD store?,Reference count,Object type,Size info,All of these,D
+A348,advanced,exceptions,What does AssertionError indicate?,Syntax issue,Failed assert,Runtime failure,Type mismatch,B
+A349,advanced,decorators,What does caching decorator improve?,Readability,Performance,Security,Memory,B
+A350,advanced,iterators,Which iterator never ends?,range(),count(),cycle(),both b and c,D
+A351,advanced,decorators,What problem does functools.wraps mainly solve?,Performance loss,Lost metadata,Stack overflow,Recursion error,B
+A352,advanced,iterators,What does itertools.count(start, step) generate?,Finite sequence,Infinite arithmetic progression,Random numbers,Repeated values,B
+A353,advanced,generators,What happens if StopIteration is raised inside generator?,Ignored,Converted to RuntimeError,Ends generator safely,Restarts generator,C
+A354,advanced,context_managers,What does contextlib.closing ensure?,Close file only,Close any resource with close(),Suppress exception,Retry block,B
+A355,advanced,memory,What does sys.getrefcount(obj) return?,Exact reference count,Approximate refcount,Object size,GC cycles,B
+A356,advanced,exceptions,Which exception is raised when async task is cancelled?,CancelError,TaskCancelled,CancelledError,AsyncError,C
+A357,advanced,decorators,What is descriptor protocol?,__get__ only,__set__ only,__get__ and __set__,__get__, __set__, and __delete__,D
+A358,advanced,iterators,What does itertools.groupby require to work correctly?,Sorted input,Unique input,Hashable items,Indexable items,A
+A359,advanced,generators,What does yield from propagate automatically?,Values only,Exceptions only,Values and exceptions,Nothing,C
+A360,advanced,context_managers,Which exception is suppressed if __exit__ returns True?,All exceptions,Specified exception,Current exception,None,B
+A361,advanced,memory,What is generational GC optimized for?,Large objects,Short-lived objects,Immutable objects,Stack memory,B
+A362,advanced,exceptions,What does __traceback__ store?,Error message,Stack trace info,Error code,Module name,B
+A363,advanced,decorators,What is function signature preservation important for?,Execution speed,Debugging and introspection,Memory usage,Thread safety,B
+A364,advanced,iterators,What does itertools.tee do?,Split iterator,Duplicate iterator streams,Reverse iterator,Cache values,B
+A365,advanced,generators,What happens if generator is exhausted?,Raises StopIteration,Returns None,Restarts automatically,Closes silently,A
+A366,advanced,context_managers,Which context manager handles temporary files?,tempfile,tempfile.TemporaryFile,os.tmpfile,contextlib.tempfile,B
+A367,advanced,memory,What is object interning?,Automatic deletion,Reusing immutable objects,Deep copying,Reference cycles,B
+A368,advanced,exceptions,Which exception indicates corrupted byte sequence?,UnicodeDecodeError,UnicodeEncodeError,ValueError,TypeError,A
+A369,advanced,decorators,What does @total_ordering generate?,All comparison methods,Arithmetic methods,Hash methods,String methods,A
+A370,advanced,iterators,Which itertools function repeats elements endlessly?,repeat(),cycle(),count(),both a and b,D
+A371,advanced,generators,What does inspect.getgeneratorstate return?,Yielded values,Execution state,Memory usage,Stack size,B
+A372,advanced,context_managers,What is asynccontextmanager used for?,Async decorators,Async generators,Async context managers,Async threads,C
+A373,advanced,memory,What does pymalloc optimize?,Large allocations,Small object allocation,Stack usage,GC speed,B
+A374,advanced,exceptions,Which exception is raised on invalid await?,AwaitError,TypeError,RuntimeError,AsyncError,B
+A375,advanced,decorators,What does @dataclass primarily reduce?,Runtime cost,Boilerplate code,Memory usage,Inheritance depth,B
+A376,advanced,iterators,What does itertools.dropwhile do?,Drop matching items forever,Drop until condition false,Filter items,Skip last items,B
+A377,advanced,generators,What is a generator finalization?,Automatic restart,Calling close(),Garbage collection only,Raising StopIteration,B
+A378,advanced,context_managers,Which method handles exception details in context?,__enter__,__exit__,__close__,__handle__,B
+A379,advanced,memory,What is arena in Python memory allocator?,Stack region,Large object store,Memory block group,Heap segment,C
+A380,advanced,exceptions,Which exception is raised when recursion limit exceeded?,RuntimeError,RecursionError,OverflowError,StackError,B
+A381,advanced,decorators,What does decorator factory return?,Decorator,Function,Class,Value,A
+A382,advanced,iterators,Which converts iterator to list safely?,list(),tuple(),set(),all,A
+A383,advanced,generators,What does generator.throw() allow?,Send value,Inject exception,Close generator,Restart,B
+A384,advanced,context_managers,Which context manager measures execution time?,timeit,perf_counter,custom with block,contextlib.timer,C
+A385,advanced,memory,What does __slots__ primarily prevent?,Inheritance,Dynamic attributes,Garbage collection,Method override,B
+A386,advanced,exceptions,What does ExceptionGroup represent?,Multiple unrelated errors,Grouped exceptions,Chained exceptions,System errors,B
+A387,advanced,decorators,What does @singledispatch enable?,Function overloading by type,Method overriding,Inheritance control,Multiple returns,A
+A388,advanced,iterators,What does itertools.accumulate compute?,Running totals,Cartesian product,Grouping,Slicing,A
+A389,advanced,generators,What does yield None imply?,Generator ends,Yields None value,Error,Skips yield,B
+A390,advanced,context_managers,Which ensures cleanup even on async cancellation?,try/finally,async with,contextlib.suppress,both a and b,D
+A391,advanced,memory,What does id(obj) represent?,Memory size,Unique identifier,Object type,Reference count,B
+A392,advanced,exceptions,Which exception signals interpreter exit?,ExitError,QuitError,SystemExit,StopIteration,C
+A393,advanced,decorators,What does @cached_property do?,Cache attribute value,Make property static,Disable setter,Freeze object,A
+A394,advanced,iterators,Which iterator consumes items lazily?,map,filter,zip,all of these,D
+A395,advanced,generators,What is a generator pipeline?,Chained generators,Parallel generators,Recursive generators,Async generators,A
+A396,advanced,context_managers,Which context manager redirects stdout?,redirect_stdout,sys.stdout,print,contextlib.redirect_stdout,D
+A397,advanced,memory,What does refcount drop to zero trigger?,Immediate deletion,GC scan,Memory compaction,Delayed cleanup,A
+A398,advanced,exceptions,Which exception indicates division by zero?,ArithmeticError,ZeroDivisionError,ValueError,MathError,B
+A399,advanced,decorators,What does wrapping order affect?,Call sequence,Return type,Memory usage,Syntax,A
+A400,advanced,iterators,Which iterator groups consecutive items?,groupby,accumulate,chain,tee,AX401,experienced,metaclasses,What is the default metaclass of all new-style classes in Python 3?,object,type,class,Base,B
+X402,experienced,metaclasses,Which method is called before __init__ to allocate memory for an object?,__new__,__alloc__,__call__,__prepare__,A
+X403,experienced,metaclasses,What does __prepare__ in a metaclass return by default?,tuple,list,dict,None,C
+X404,experienced,metaclasses,What is the type of the `type` built-in?,object,type,NoneType,class,B
+X405,experienced,metaclasses,Which method is responsible for instantiating a new class object in a custom metaclass?,__init__,__new__,__call__,__class__,B
+X406,experienced,metaclasses,What happens if a metaclass's __new__ does not return an instance of the class?,__init__ is never called,Error is raised,Returns None,Falls back to object.__new__,A
+X407,experienced,metaclasses,How do you specify a metaclass in Python 3?,class A(metaclass=M):,__metaclass__ = M,class A(M):,M(A),A
+X408,experienced,metaclasses,What is the typical sequence of method calls when creating an instance of a class under a metaclass?,"Meta.__call__, Class.__new__, Class.__init__","Class.__new__, Meta.__call__, Class.__init__","Meta.__new__, Class.__new__, Class.__init__","Class.__call__, Class.__new__, Class.__init__",A
+X409,experienced,metaclasses,Which of the following is NOT true about metaclasses?,They can intercept class creation,They inherit from type,They can modify class attributes,They are invoked every time an instance is created by default,D
+X410,experienced,metaclasses,"If A has metaclass M, what is type(A)?",type,object,M,A,C
+X411,experienced,internals,What does the Global Interpreter Lock (GIL) protect?,Python user data,C-Python memory state,I/O operations,Thread execution,B
+X412,experienced,internals,Which module can completely bypass the GIL constraints for CPU bound limits?,threading,multiprocessing,asyncio,queue,B
+X413,experienced,internals,What does asyncio use to manage concurrency?,Threads,Processes,Event Loop,GIL,C
+X414,experienced,internals,How does a thread release the GIL voluntarily?,time.sleep(),sys.setswitchinterval(),During I/O operations,Both A and C,D
+X415,experienced,internals,What is the default thread switch interval in modern Python 3?,5 milliseconds,100 ticks,50 milliseconds,15 milliseconds,A
+X416,experienced,internals,Which CPython API macro releases the GIL?,Py_BEGIN_ALLOW_THREADS,Py_RELEASE_GIL,Py_UNLOCK,Py_GIL_RELEASE,A
+X417,experienced,internals,What memory management scheme is the primary mechanism in CPython?,Tracing GC,Reference Counting,Mark and Sweep,Generational GC,B
+X418,experienced,internals,What purpose does the Generational Garbage Collector serve in CPython?,Reclaiming fragmented memory,Finding reference cycles,Managing heap size,Defragmentation,B
+X419,experienced,internals,How many generations exist in CPython's garbage collector?,1,2,3,4,C
+X420,experienced,internals,Which gc method disables the cyclic garbage collector?,gc.stop(),gc.disable(),gc.pause(),gc.freeze(),B
+X421,experienced,c_extensions,What is Cython primarily used for?,Writing web apps,Writing C extensions natively,Debugging Python,Managing packages,B
+X422,experienced,c_extensions,Which module invokes C code via dynamic loading of shared libraries?,ctypes,cext,cffi,both A and C,D
+X423,experienced,c_extensions,What function initializes a C extension module in Python 3?,PyInit_<modulename>,init<modulename>,Python_Init,Load_<modulename>,A
+X424,experienced,c_extensions,What must be done to PyObject pointers when returned to the interpreter?,Free them,Dereference them,Manage reference count,Cast to void*,C
+X425,experienced,c_extensions,What type represents all Python objects in the C API?,PyTypeObject,PyObject*,PyPointer,void*,B
+X426,experienced,c_extensions,Which macro increments the reference count of an object?,Py_INCREF,Py_ADDREF,Py_INC,Py_REF++,A
+X427,experienced,c_extensions,What does PyArg_ParseTuple do?,Parses strings,Converts C variables to Python tuples,Converts Python tuple arguments to C variables,Raises Exceptions,C
+X428,experienced,c_extensions,Which C wrapper provides an interface over ctypes to ensure safe memory access?,cython,cffi,swig,pybind11,B
+X429,experienced,c_extensions,Which tool automatically wraps C++ code into Python?,cython,pybind11,ctypes,cffi,B
+X430,experienced,c_extensions,What must a C function return to signal a Python Exception was set?,NULL,-1,PyErr_Set,None,A
+X431,experienced,descriptors,Which methods define the descriptor protocol?,"__get__, __set__, __delete__","__getattr__, __setattr__","__call__, __init__","__enter__, __exit__",A
+X432,experienced,descriptors,What defines a data descriptor?,Has __get__ only,Has __set__ or __delete__,Has __new__,Inherits from object,B
+X433,experienced,descriptors,Which takes precedence: an instance dictionary or a data descriptor?,Instance dictionary,Data descriptor,Class dictionary,Whichever is defined first,B
+X434,experienced,descriptors,What takes precedence: an instance dictionary or a non-data descriptor?,Instance dictionary,Non-data descriptor,Class dictionary,AttributeError,A
+X435,experienced,descriptors,What built-in function heavily relies on descriptors to be implemented?,property(),len(),print(),type(),A
+X436,experienced,descriptors,Which descriptor method receives both the instance and owner class as arguments?,__get__,__set__,__delete__,__call__,A
+X437,experienced,descriptors,How are bound methods implemented in Python?,Metaclasses,Descriptors,Closures,Generators,B
+X438,experienced,descriptors,What does __set_name__ do for a descriptor?,Renames the class,Provides the name assigned to it in the owning class,Renames the attribute,Creates a global variable,B
+X439,experienced,descriptors,Is @classmethod a data or non-data descriptor?,Data descriptor,Non-data descriptor,Not a descriptor,It depends,B
+X440,experienced,descriptors,What is raising AttributeError inside __get__ useful for?,Failing silently,Triggering __getattr__,Crashing the app,Returning None,B
+X441,experienced,bytecode,Which module is used to inspect Python bytecode?,inspect,dis,ast,compileall,B
+X442,experienced,bytecode,What does the LOAD_FAST opcode do?,Loads local variable,Loads global variable,Loads constant,Loads attribute,A
+X443,experienced,bytecode,Where does CPython store bytecode?,.pyc files,.pyd files,.pyo files,.py files,A
+X444,experienced,bytecode,What is __pycache__?,Memory buffer,Directory for compiled bytecode,Garbage collection area,Temporary folder,B
+X445,experienced,bytecode,Which function compiles source text into a code object?,compile(),parse(),eval(),exec(),A
+X446,experienced,bytecode,Which attribute on a function holds its code object?,__code__,__bytecode__,__ast__,__dict__,A
+X447,experienced,bytecode,What is co_varnames on a code object?,Tuple of local variables,Global variables,Argument defaults,Cell variables,A
+X448,experienced,bytecode,Which opcode pushes a value onto the data stack?,POP_TOP,LOAD_CONST,STORE_FAST,RETURN_VALUE,B
+X449,experienced,bytecode,What distinguishes CPython's bytecode from actual machine code?,It runs on a stack-based virtual machine,It runs on CPU registers,It executes faster,It is JIT compiled,A
+X450,experienced,bytecode,What module allows for creation of code objects dynamically at runtime?,types,dis,ast,py_compile,A
+X451,experienced,ast,What does AST stand for?,Abstract Syntax Tree,Advanced System Thread,Async Synchronous Task,Automated Script Test,A
+X452,experienced,ast,Which module parses Python code into an AST?,parse,ast,compile,tokenize,B
+X453,experienced,ast,Which class in the ast module visits all nodes?,NodeWalker,NodeVisitor,ASTWalker,TreeVisitor,B
+X454,experienced,ast,Which class is used to modify the AST?,NodeTransformer,NodeModifier,TreeChanger,NodeVisitor,A
+X455,experienced,ast,What must be done to an AST before it can be compiled?,ast.fix_missing_locations(),ast.clean(),ast.verify(),ast.compile(),A
+X456,experienced,ast,What function takes an AST and turns it back into source code in Python 3.9+?,ast.unparse(),ast.dump(),ast.stringify(),ast.source(),A
+X457,experienced,ast,What does ast.dump() provide?,Source code,Formatted string of the AST nodes,Bytecode,Memory map,B
+X458,experienced,ast,Which AST node represents a function declaration?,FunctionDef,FuncDecl,DefNode,LambdaNode,A
+X459,experienced,ast,Which AST node represents a basic mathematical operation like + or -?,MathOp,BinOp,CalcNode,ExprOp,B
+X460,experienced,ast,Is the AST dependent on the specific version of Python?,"Yes, it changes between versions","No, it is strictly backward compatible","No, it is independent of Python",Only in Python 2,A
+X461,experienced,imports,Which module exposes the import system internals?,sys,importlib,pkgutil,modules,B
+X462,experienced,imports,Where does Python look first when attempting an import?,sys.path,sys.modules,site-packages,Current Directory,B
+X463,experienced,imports,What implements the specific behavior for importing files from paths?,PathFinder,ModuleLoader,FileImporter,SysPathLoader,A
+X464,experienced,imports,What hooks let developers customize the import system?,Finders and Loaders,Importers and Exporters,Readers and Writers,Parsers and Compilers,A
+X465,experienced,imports,Which list dictates where the import system searches for modules?,os.environ,sys.modules,sys.path,sys.meta_path,C
+X466,experienced,imports,Which list contains finder objects to customize module resolution?,sys.path,sys.meta_path,sys.modules,sys.loaders,B
+X467,experienced,imports,What happens if a module being imported raises an exception?,The module object is discarded,The module object remains in sys.modules,Python crashes completely,sys.path is modified,A
+X468,experienced,imports,How can you programmatically reload a module?,importlib.reload(),sys.reload(),reload() builtin,os.reload(),A
+X469,experienced,imports,What is an implicit namespace package in PEP 420?,A package with no __init__.py,A package with a hidden __init__.py,A deeply nested zip file,A package written in C,A
+X470,experienced,imports,What does __all__ restrict?,Where the module can be imported,What gets imported with `from module import *`,The size of the module,Memory allocation for the module,B
+X471,experienced,memory,Which module handles weak references?,gc,weakref,memory,pointers,B
+X472,experienced,memory,What is the primary benefit of weakref?,Speeding up execution,Allowing objects to be garbage collected while still being referenced cache-wise,Bypassing the GIL,Deep copying,B
+X473,experienced,memory,"Which container holds weak references to its keys, allowing them to be garbage collected?",WeakSet,WeakKeyDictionary,WeakValueDictionary,WeakList,B
+X474,experienced,memory,Can all objects be weakly referenced?,Yes,"No, built-ins like lists/dicts usually cannot","Yes, except modules","No, only custom classes can never be",B
+X475,experienced,memory,What happens when you call a weakref object whose referent was collected?,Raises ReferenceError,Raises ValueError,Returns None,Returns [],C
+X476,experienced,memory,What is a weakref proxy?,A weakref that behaves identically to the original object until collection,A network proxy,A weak dictionary,A wrapper around gc,A
+X477,experienced,memory,What happens if you use a proxy on a collected referent?,Returns None,Raises ReferenceError,Raises AttributeError,Fails silently,B
+X488,experienced,memory,Which __class__ property allows custom objects to support weak references?,__weakref__ must be present in instances,Inherit from weakref.Weakable,__slots__ must be empty,They always support it by default,A
+X489,experienced,memory,"If a class defines __slots__, does it support weak references by default?",Yes,"No, unless '__weakref__' is added to __slots__","Yes, but it's slower","No, and it cannot be added",B
+X480,experienced,memory,What is the __del__ method referred to when an object is being destroyed?,Finalizer,Destructor,Garbage Collector,Cleanup Hook,A
+X481,experienced,optimizations,What internal module exposes AST peephole optimization details (usually written in C)?,There is no exposed pure python module for the C peephole/AST optimizer,opt,peephole,sys.optimize,A
+X482,experienced,optimizations,What does __slots__ optimize?,Execution speed only,Memory usage by avoiding per-instance dictionaries,Namespace lookup by removing class attributes,Inheritance resolution,B
+X483,experienced,optimizations,Can a class with __slots__ inherit from a class without __slots__?,No,"Yes, but the memory benefits are largely lost because instances will have a __dict__","Yes, and benefits are retained",Only in Python 2,B
+X484,experienced,optimizations,What is string interning?,Caching identical strings so they share the same memory,Translating strings to bytecodes,Replacing strings with integers,Encoding to UTF-8,A
+X485,experienced,optimizations,Which function manually interns a string?,sys.intern(),str.intern(),intern(),sys.cache(),A
+X486,experienced,optimizations,Which integers are pre-allocated and cached in CPython by default?,-5 to 256,0 to 100,-10 to 100,0 to 256,A
+X487,experienced,optimizations,What happens if you append to a list inside a tight loop?,Memory is re-allocated for every element,CPython over-allocates memory to achieve amortized O(1) time,It results in O(N^2) time,A MemoryError is raised eventually,B
+X488,experienced,optimizations,Which lookups are faster in Python?,Global variables,Local variables,Built-ins,Class attributes,B
+X489,experienced,optimizations,Why are local variable lookups faster in Python?,They use hashing,They are stored in a pre-sized array accessed via fixed index,They are placed in L1 cache,They bypass the AST,B
+X490,experienced,optimizations,What does the 'is' operator compare in CPython?,Values,Hashes,Memory Addresses (Object Identities),Types,C
+X491,experienced,asyncio,What executes coroutines and callbacks in asyncio?,The Generator,The Event Loop,The ThreadPool,The Task Manager,B
+X492,experienced,asyncio,What is an asyncio Future?,A wrapper for threads,A low-level awaitable representing eventual result of async operation,A promise made to execute sync code asynchronously,A type of queue,B
+X493,experienced,asyncio,What is a Task in asyncio?,A subclass of Future used to wrap and schedule coroutines,A thread,A multiprocessing pool worker,A generator,A
+X494,experienced,asyncio,What does asyncio.gather do?,Runs sync functions in parallel,Runs awaitables concurrently and returns their aggregated results,Filters arrays concurrently,Gathers memory back from GC,B
+X495,experienced,asyncio,Which method executes a blocking synchronous function in an optimal thread/process pool within asyncio?,loop.run_in_executor(),asyncio.to_thread(),Both A and B,loop.execute_sync(),C
+X496,experienced,asyncio,Can a standard blocking I/O call inside an async function stall the event loop?,"No, asyncio handles it","Yes, because the event loop runs on a single thread",Only on Windows,"No, it automatically spawns a thread",B
+X497,experienced,asyncio,What does the await keyword essentially do under the hood?,Yields control back to the event loop until the awaited object has a result,Starts a new thread,Calls sleep,Raises StopIteration,A
+X498,experienced,asyncio,What exception does a coroutine raise natively to signal its return value to the caller?,StopAsyncIteration,StopIteration,ReturnException,GeneratorExit,B
+X499,experienced,asyncio,What is the difference between asyncio.Queue and queue.Queue?,asyncio.Queue is thread-safe; queue.Queue is not,queue.Queue is thread-safe; asyncio.Queue is designed for async tasks not threads,There is no difference,queue.Queue is deprecated,B
+X500,experienced,asyncio,What function is the primary entry point to run an asyncio program in modern Python?,asyncio.run(),asyncio.start(),loop.run_forever(),loop.start(),A

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - Assessment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: #e2e8f0;
+            padding: 20px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(168, 85, 247, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header Card */
+        .header {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 36px;
+            margin-bottom: 24px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .welcome {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 4px;
+        }
+
+        .candidate-name {
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .theme-badge {
+            padding: 8px 16px;
+            background: rgba(99, 102, 241, 0.15);
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #818cf8;
+        }
+
+        .exam-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .info-card {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+        }
+
+        .info-value {
+            font-size: 30px;
+            font-weight: 700;
+            color: #818cf8;
+            margin-bottom: 4px;
+        }
+
+        .info-label {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        /* Adaptive Banner */
+        .adaptive-info {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(168, 85, 247, 0.15));
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 24px;
+            animation: fadeIn 0.5s ease 0.1s backwards;
+        }
+
+        .adaptive-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .adaptive-description {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #cbd5e1;
+        }
+
+        .level-badges {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .level-badge {
+            padding: 6px 14px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* Instructions Card */
+        .instructions-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 36px;
+            margin-bottom: 24px;
+            animation: fadeIn 0.5s ease 0.2s backwards;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .title-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .instruction-list {
+            list-style: none;
+        }
+
+        .instruction-item {
+            padding: 18px;
+            margin-bottom: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            display: flex;
+            gap: 16px;
+            transition: all 0.3s;
+        }
+
+        .instruction-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(99, 102, 241, 0.2);
+            transform: translateX(4px);
+        }
+
+        .item-number {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .item-content {
+            flex: 1;
+        }
+
+        .item-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .item-description {
+            font-size: 14px;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        /* Actions */
+        .actions {
+            display: flex;
+            gap: 16px;
+            animation: fadeIn 0.5s ease 0.3s backwards;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: white;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            color: #94a3b8;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .exam-info {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-top">
+                <div>
+                    <div class="welcome">Welcome back,</div>
+                    <div class="candidate-name">{{ name }}</div>
+                </div>
+                <div class="theme-badge">{{ theme|capitalize }} Theme</div>
+            </div>
+            <div class="exam-info">
+                <div class="info-card">
+                    <div class="info-value">20</div>
+                    <div class="info-label">Questions</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-value">~15</div>
+                    <div class="info-label">Minutes</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-value">5</div>
+                    <div class="info-label">Difficulty Levels</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="adaptive-info">
+            <div class="adaptive-title">🎯 Adaptive Testing System</div>
+            <div class="adaptive-description">
+                This assessment uses intelligent difficulty adjustment. Answer correctly to face harder questions;
+                answer incorrectly to receive easier ones. This ensures accurate skill level evaluation.
+            </div>
+            <div class="level-badges">
+                <div class="level-badge">Easy</div>
+                <div class="level-badge">Intermediate</div>
+                <div class="level-badge">Hard</div>
+                <div class="level-badge">Advanced</div>
+                <div class="level-badge">Experienced</div>
+            </div>
+        </div>
+
+        <div class="instructions-card">
+            <div class="section-title">
+                <div class="title-icon">📋</div>
+                <span>Exam Instructions</span>
+            </div>
+            <ul class="instruction-list">
+                <li class="instruction-item">
+                    <div class="item-number">1</div>
+                    <div class="item-content">
+                        <div class="item-title">Total Questions</div>
+                        <div class="item-description">You will be presented with exactly 20 multiple-choice questions
+                            covering various topics.</div>
+                    </div>
+                </li>
+                <li class="instruction-item">
+                    <div class="item-number">2</div>
+                    <div class="item-content">
+                        <div class="item-title">Adaptive Difficulty</div>
+                        <div class="item-description">The difficulty level adjusts based on your answers. Correct
+                            answers increase difficulty; incorrect answers decrease it.</div>
+                    </div>
+                </li>
+                <li class="instruction-item">
+                    <div class="item-number">3</div>
+                    <div class="item-content">
+                        <div class="item-title">Answer Selection</div>
+                        <div class="item-description">Select one answer per question. Once submitted, you cannot change
+                            your answer.</div>
+                    </div>
+                </li>
+                <li class="instruction-item">
+                    <div class="item-number">4</div>
+                    <div class="item-content">
+                        <div class="item-title">No Time Limit</div>
+                        <div class="item-description">Take your time to think through each question. However, your total
+                            time will be recorded.</div>
+                    </div>
+                </li>
+                <li class="instruction-item">
+                    <div class="item-number">5</div>
+                    <div class="item-content">
+                        <div class="item-title">Results & Analytics</div>
+                        <div class="item-description">After completion, you'll receive detailed results, performance
+                            analytics, and personalized learning recommendations.</div>
+                    </div>
+                </li>
+                <li class="instruction-item">
+                    <div class="item-number">6</div>
+                    <div class="item-content">
+                        <div class="item-title">Review Answers</div>
+                        <div class="item-description">You can review all questions, your answers, and correct solutions
+                            at the end of the exam.</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="actions">
+            <a href="{{ url_for('logout') }}" class="btn btn-secondary">Cancel</a>
+            <form method="POST" action="{{ url_for('start_exam') }}" style="flex: 1;">
+                <button type="submit" class="btn btn-primary">Start Exam Now →</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

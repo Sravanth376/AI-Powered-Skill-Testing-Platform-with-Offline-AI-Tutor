@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# Flask
+flask_sessions/
+instance/
+.webassets-cache
+
+# Database (contains user data — do not push)
+exam_platform.db
+*.db
+*.sqlite3
+
+# AI Model (too large for GitHub — ~1.5 GB)
+chatbot_data/models/
+chatbot_data/rag_index/
+chatbot_data/st_cache/
+chatbot_data/daily_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs & temp
+*.log
+*.tmp
+*.bak
+
+# Secrets
+.env
+*.env
+config.py
+firebase-credentials*.json
+*.json.json
+
+# Distribution
+dist/
+build/
+*.egg-info/

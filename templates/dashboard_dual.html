@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="welcome-section glass-panel stagger-1" style="padding: 40px; margin-bottom: 32px; border-radius: 24px;">
+    <h1 class="welcome-title" style="font-size: 32px; font-weight: 800; font-family: 'Outfit'; margin-bottom: 8px;">
+        Welcome back, <span class="text-gradient">{{ user.full_name }}</span>! 👋
+    </h1>
+    <p class="welcome-subtitle" style="color: #94a3b8; font-size: 16px;">
+        Choose a subject and start your premium adaptive assessment session
+    </p>
+</div>
+
+<div class="subjects-grid stagger-2" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 24px; margin-bottom: 40px;">
+    <!-- Python Card -->
+    <div class="subject-card glass-card" style="padding: 32px; position: relative;">
+        <div class="subject-header" style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
+            <div class="subject-icon" style="font-size: 40px; width: 64px; height: 64px; background: rgba(0, 242, 254, 0.1); border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                {{ subjects.python.icon }}
+            </div>
+            <div class="subject-info">
+                <h3 style="font-family: 'Outfit'; font-size: 22px; font-weight: 700; margin-bottom: 4px;">{{ subjects.python.name }}</h3>
+                <p style="color: #94a3b8; font-size: 14px;">{{ subjects.python.description }}</p>
+            </div>
+        </div>
+
+        <div class="stats-row" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px;">
+            <div class="stat-item" style="text-align: center; padding: 14px 8px; background: rgba(0,0,0,0.2); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                <div class="stat-value text-gradient" style="font-size: 24px; font-weight: 800; font-family: 'Outfit';">{{ stats_python.total_attempts }}</div>
+                <div class="stat-label" style="font-size: 11px; color: #64748b; text-transform: uppercase; font-weight:600;">Attempts</div>
+            </div>
+            <div class="stat-item" style="text-align: center; padding: 14px 8px; background: rgba(0,0,0,0.2); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                <div class="stat-value text-gradient" style="font-size: 24px; font-weight: 800; font-family: 'Outfit';">{{ stats_python.best_score }}</div>
+                <div class="stat-label" style="font-size: 11px; color: #64748b; text-transform: uppercase; font-weight:600;">Best Score</div>
+            </div>
+            <div class="stat-item" style="text-align: center; padding: 14px 8px; background: rgba(0,0,0,0.2); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                <div class="stat-value text-gradient" style="font-size: 24px; font-weight: 800; font-family: 'Outfit';">{{ stats_python.overall_accuracy|round|int }}%</div>
+                <div class="stat-label" style="font-size: 11px; color: #64748b; text-transform: uppercase; font-weight:600;">Accuracy</div>
+            </div>
+        </div>
+
+        <div class="exam-options">
+            <form method="POST" action="{{ url_for('start_exam') }}">
+                <input type="hidden" name="subject" value="python">
+                <div>
+                    <label for="theme_python" style="font-size: 13px; color: #94a3b8; margin-bottom: 8px; display:block; font-weight:500;">Exam Engine Theme</label>
+                    <select name="theme" id="theme_python" class="premium-input" style="margin-bottom: 16px; cursor: pointer;">
+                        <option value="dark">🌙 Dark aesthetic</option>
+                        <option value="light">☀️ Light mode</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-premium">Start Python Exam →</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- C Card -->
+    <div class="subject-card glass-card" style="padding: 32px; position: relative;">
+        <div class="subject-header" style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
+            <div class="subject-icon" style="font-size: 40px; width: 64px; height: 64px; background: rgba(79, 172, 254, 0.1); border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                {{ subjects.c.icon }}
+            </div>
+            <div class="subject-info">
+                <h3 style="font-family: 'Outfit'; font-size: 22px; font-weight: 700; margin-bottom: 4px;">{{ subjects.c.name }}</h3>
+                <p style="color: #94a3b8; font-size: 14px;">{{ subjects.c.description }}</p>
+            </div>
+        </div>
+
+        <div class="stats-row" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px;">
+            <div class="stat-item" style="text-align: center; padding: 14px 8px; background: rgba(0,0,0,0.2); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                <div class="stat-value text-gradient" style="font-size: 24px; font-weight: 800; font-family: 'Outfit';">{{ stats_c.total_attempts }}</div>
+                <div class="stat-label" style="font-size: 11px; color: #64748b; text-transform: uppercase; font-weight:600;">Attempts</div>
+            </div>
+            <div class="stat-item" style="text-align: center; padding: 14px 8px; background: rgba(0,0,0,0.2); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                <div class="stat-value text-gradient" style="font-size: 24px; font-weight: 800; font-family: 'Outfit';">{{ stats_c.best_score }}</div>
+                <div class="stat-label" style="font-size: 11px; color: #64748b; text-transform: uppercase; font-weight:600;">Best Score</div>
+            </div>
+            <div class="stat-item" style="text-align: center; padding: 14px 8px; background: rgba(0,0,0,0.2); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+                <div class="stat-value text-gradient" style="font-size: 24px; font-weight: 800; font-family: 'Outfit';">{{ stats_c.overall_accuracy|round|int }}%</div>
+                <div class="stat-label" style="font-size: 11px; color: #64748b; text-transform: uppercase; font-weight:600;">Accuracy</div>
+            </div>
+        </div>
+
+        <div class="exam-options">
+            <form method="POST" action="{{ url_for('start_exam') }}">
+                <input type="hidden" name="subject" value="c">
+                <div>
+                    <label for="theme_c" style="font-size: 13px; color: #94a3b8; margin-bottom: 8px; display:block; font-weight:500;">Exam Engine Theme</label>
+                    <select name="theme" id="theme_c" class="premium-input" style="margin-bottom: 16px; cursor: pointer;">
+                        <option value="dark">🌙 Dark aesthetic</option>
+                        <option value="light">☀️ Light mode</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-premium">Start C Exam →</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="section-title stagger-3" style="font-family: 'Outfit'; font-size: 24px; font-weight: 700; margin-bottom: 24px;">
+    📋 Recent Attempts
+</div>
+
+{% if recent_attempts %}
+<div class="attempts-table glass-panel stagger-4">
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead style="background: rgba(0,0,0,0.3); border-bottom: 1px solid rgba(255,255,255,0.05);">
+            <tr>
+                <th style="padding: 16px; text-align: left; color:#64748b; font-size:12px; text-transform:uppercase; font-weight:600; letter-spacing:1px;">Date</th>
+                <th style="padding: 16px; text-align: left; color:#64748b; font-size:12px; text-transform:uppercase; font-weight:600; letter-spacing:1px;">Subject</th>
+                <th style="padding: 16px; text-align: left; color:#64748b; font-size:12px; text-transform:uppercase; font-weight:600; letter-spacing:1px;">Score</th>
+                <th style="padding: 16px; text-align: left; color:#64748b; font-size:12px; text-transform:uppercase; font-weight:600; letter-spacing:1px;">Rank Score</th>
+                <th style="padding: 16px; text-align: left; color:#64748b; font-size:12px; text-transform:uppercase; font-weight:600; letter-spacing:1px;">Category</th>
+                <th style="padding: 16px; text-align: left; color:#64748b; font-size:12px; text-transform:uppercase; font-weight:600; letter-spacing:1px;">Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for attempt in recent_attempts %}
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05); transition: background 0.3s;" onmouseover="this.style.background='rgba(0,242,254,0.05)'" onmouseout="this.style.background='transparent'">
+                <td style="padding: 16px; font-size: 14px;">{{ attempt.created_at[:10] }}</td>
+                <td style="padding: 16px;">
+                    <span style="padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; background: rgba(59, 130, 246, 0.15); color: #93c5fd;">
+                        {% if attempt.subject == 'python' %}🐍 Python{% else %}⚙️ C{% endif %}
+                    </span>
+                </td>
+                <td style="padding: 16px; font-size: 14px;">{{ attempt.correct_answers }}/{{ attempt.total_questions }}</td>
+                <td style="padding: 16px;"><strong style="color: var(--neon-cyan); font-family: 'Outfit'; font-size:16px;">{{ attempt.rank_score }}</strong></td>
+                <td style="padding: 16px;">
+                    <span style="padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; background: {% if attempt.rank_score >= 75 %}rgba(16, 185, 129, 0.15){% elif attempt.rank_score >= 45 %}rgba(245, 158, 11, 0.15){% else %}rgba(239, 68, 68, 0.15){% endif %}; color: {% if attempt.rank_score >= 75 %}#6ee7b7{% elif attempt.rank_score >= 45 %}#fcd34d{% else %}#fca5a5{% endif %};">
+                        {{ attempt.rank_category }}
+                    </span>
+                </td>
+                <td style="padding: 16px; font-size: 14px;">{{ (attempt.duration_seconds // 60)|int }}m {{ (attempt.duration_seconds % 60)|int }}s</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state glass-panel stagger-4" style="text-align: center; padding: 64px;">
+    <div class="empty-state-icon" style="font-size: 56px; margin-bottom: 16px; animation: pulseGlow 3s infinite alternate;">📝</div>
+    <h3 style="font-family: 'Outfit'; font-size:24px; margin-bottom:8px;">No attempts yet</h3>
+    <p style="color: #64748b;">Start your first exam to begin tracking your progress!</p>
+</div>
+{% endif %}
+
+
+
+{% endblock %}

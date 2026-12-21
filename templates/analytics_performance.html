@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Analysis — Adaptive Assessment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a1a;
+            --bg-secondary: #111128;
+            --bg-card: rgba(255, 255, 255, 0.04);
+            --bg-card-hover: rgba(255, 255, 255, 0.08);
+            --glass: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #f0f0ff;
+            --text-secondary: #8b8ba7;
+            --text-muted: #5a5a7a;
+            --accent-1: #6366f1;
+            --accent-2: #8b5cf6;
+            --accent-3: #a855f7;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --glow-primary: rgba(99, 102, 241, 0.3);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-card: rgba(0, 0, 0, 0.02);
+            --bg-card-hover: rgba(0, 0, 0, 0.05);
+            --glass: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(0, 0, 0, 0.1);
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --glow-primary: rgba(99, 102, 241, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(139, 92, 246, 0.06) 0%, transparent 50%);
+            animation: bgFloat 20s ease-in-out infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes bgFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0)
+            }
+
+            33% {
+                transform: translate(-2%, 1%)
+            }
+
+            66% {
+                transform: translate(1%, -1%)
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0
+            }
+
+            100% {
+                background-position: 200% 0
+            }
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 26, 0.8);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 0 24px;
+        }
+
+        [data-theme="light"] .navbar {
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        .navbar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            text-decoration: none;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+            background: var(--bg-card);
+        }
+
+        .nav-link.active {
+            color: var(--accent-1);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .theme-toggle {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: var(--bg-card);
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent-1);
+        }
+
+        .analytics-nav {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 0 24px;
+            overflow-x: auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .analytics-nav::-webkit-scrollbar {
+            height: 0;
+        }
+
+        .analytics-nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 4px;
+        }
+
+        .analytics-tab {
+            padding: 14px 20px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .analytics-tab:hover {
+            color: var(--text-primary);
+            background: var(--bg-card);
+        }
+
+        .analytics-tab.active {
+            color: var(--accent-1);
+            border-bottom-color: var(--accent-1);
+            background: rgba(99, 102, 241, 0.08);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-header {
+            margin-bottom: 36px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .page-title {
+            font-size: 36px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent-1));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-top: 8px;
+        }
+
+        .section {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 24px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 320px;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .metric-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            animation: fadeInUp 0.5s ease both;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px var(--glow-primary);
+            border-color: var(--accent-1);
+        }
+
+        .metric-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .metric-value {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+        }
+
+        .gauge-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .gauge {
+            position: relative;
+            width: 180px;
+            height: 180px;
+        }
+
+        .gauge-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.06);
+            stroke-width: 12;
+        }
+
+        .gauge-fill {
+            fill: none;
+            stroke-width: 12;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1.5s ease;
+        }
+
+        .gauge-text {
+            font-size: 32px;
+            font-weight: 800;
+            fill: var(--text-primary);
+            text-anchor: middle;
+            dominant-baseline: central;
+        }
+
+        .gauge-label {
+            font-size: 12px;
+            fill: var(--text-secondary);
+            text-anchor: middle;
+        }
+
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .metric-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="{{ url_for('dashboard') }}" class="logo">◆ AdaptiveExam</a>
+            <div class="nav-links">
+                <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+                <a href="{{ url_for('analytics') }}" class="nav-link active">Analytics</a>
+                <a href="{{ url_for('leaderboard') }}" class="nav-link">Leaderboard</a>
+                <a href="{{ url_for('history') }}" class="nav-link">History</a>
+                <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙</button>
+                <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
+            </div>
+        </div>
+    </nav>
+    <div class="analytics-nav">
+        <div class="analytics-nav-content">
+            <a href="{{ url_for('analytics') }}" class="analytics-tab">📊 Overview</a>
+            <a href="{{ url_for('analytics_performance') }}" class="analytics-tab active">📈 Performance</a>
+            <a href="{{ url_for('analytics_progress') }}" class="analytics-tab">📅 Progress</a>
+            <a href="{{ url_for('analytics_topics') }}" class="analytics-tab">📚 Topics</a>
+            <a href="{{ url_for('analytics_recommendations') }}" class="analytics-tab">💡 Study Plan</a>
+            <a href="{{ url_for('analytics_compare') }}" class="analytics-tab">⚖️ Compare</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Performance Analysis</h1>
+            <p class="page-subtitle">Deep dive into your exam metrics and skill distribution</p>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="metric-grid">
+            <div class="metric-card" style="animation-delay:0.1s">
+                <div class="metric-icon">📊</div>
+                <div class="metric-value" style="color: var(--accent-1);">{{ data.avg_score|round(1) }}</div>
+                <div class="metric-label">Avg Score</div>
+            </div>
+            <div class="metric-card" style="animation-delay:0.2s">
+                <div class="metric-icon">🎯</div>
+                <div class="metric-value" style="color: var(--success);">{{ data.avg_accuracy|round(1) }}%</div>
+                <div class="metric-label">Avg Accuracy</div>
+            </div>
+            <div class="metric-card" style="animation-delay:0.3s">
+                <div class="metric-icon">⭐</div>
+                <div class="metric-value" style="color: var(--warning);">{{ data.best_score|round(1) }}</div>
+                <div class="metric-label">Best Score</div>
+            </div>
+            <div class="metric-card" style="animation-delay:0.4s">
+                <div class="metric-icon">📈</div>
+                <div class="metric-value"
+                    style="color: {% if data.trend > 0 %}var(--success){% else %}var(--danger){% endif %};">
+                    {% if data.trend > 0 %}+{% endif %}{{ data.trend|round(1) }}
+                </div>
+                <div class="metric-label">Trend</div>
+            </div>
+        </div>
+
+        <!-- Performance Charts -->
+        <div class="two-column">
+            <div class="section" style="animation-delay:0.4s">
+                <h2 class="section-title">🎯 Skill Distribution</h2>
+                <div class="chart-container">
+                    <canvas id="radarChart"></canvas>
+                </div>
+            </div>
+            <div class="section" style="animation-delay:0.5s">
+                <h2 class="section-title">📊 Score Breakdown</h2>
+                <div class="chart-container">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Consistency Gauge + Trend -->
+        <div class="two-column">
+            <div class="section" style="animation-delay:0.6s">
+                <h2 class="section-title">🔄 Consistency Rating</h2>
+                <div class="gauge-container">
+                    <svg class="gauge" viewBox="0 0 200 200">
+                        <circle class="gauge-bg" cx="100" cy="100" r="85"></circle>
+                        <circle class="gauge-fill" cx="100" cy="100" r="85" stroke="url(#gaugeGradient)"
+                            stroke-dasharray="{{ 2 * 3.14159 * 85 }}"
+                            stroke-dashoffset="{{ 2 * 3.14159 * 85 * (1 - data.consistency / 100) }}"
+                            transform="rotate(-90 100 100)"></circle>
+                        <text class="gauge-text" x="100" y="95">{{ data.consistency|round(0)|int }}%</text>
+                        <text class="gauge-label" x="100" y="120">Consistency</text>
+                        <defs>
+                            <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#6366f1" />
+                                <stop offset="100%" stop-color="#a855f7" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+            <div class="section" style="animation-delay:0.7s">
+                <h2 class="section-title">📈 Score Progression</h2>
+                <div class="chart-container">
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subject Comparison -->
+        <div class="section" style="animation-delay:0.8s">
+            <h2 class="section-title">🐍 vs ⚙️ Subject Comparison</h2>
+            <div class="chart-container" style="height: 250px;">
+                <canvas id="subjectCompareChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('analytics-theme', next);
+            document.getElementById('themeBtn').textContent = next === 'dark' ? '🌙' : '☀️';
+        }
+        (function () { const s = localStorage.getItem('analytics-theme') || 'dark'; document.documentElement.setAttribute('data-theme', s); const b = document.getElementById('themeBtn'); if (b) b.textContent = s === 'dark' ? '🌙' : '☀️'; })();
+
+        const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+        const gc = () => isDark() ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)';
+        const tc = () => isDark() ? '#8b8ba7' : '#64748b';
+
+        // Radar Chart
+        const radarCtx = document.getElementById('radarChart');
+        new Chart(radarCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Score', 'Accuracy', 'Speed', 'Consistency', 'Improvement'],
+                datasets: [{
+                    label: 'Performance',
+                    data: [
+                        {{ data.avg_score | round(1) }},
+                {{ data.avg_accuracy | round(1) }},
+                        {{ data.speed_score | round(1) }},
+            {{ data.consistency | round(1) }},
+            {{ [data.trend + 50, 100]| min | round(1) }}
+                    ],
+            backgroundColor: 'rgba(99,102,241,0.15)',
+            borderColor: '#6366f1',
+            borderWidth: 2,
+            pointBackgroundColor: '#6366f1',
+            pointRadius: 4,
+            pointHoverRadius: 6
+                }]
+            },
+            options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                r: {
+                    beginAtZero: true, max: 100,
+                    grid: { color: gc() },
+                    angleLines: { color: gc() },
+                    pointLabels: { color: tc(), font: { weight: '600', size: 12 } },
+                    ticks: { display: false }
+                }
+            }
+        }
+        });
+
+        // Score Bar Chart
+        const attempts = {{ data.recent_attempts| tojson }};
+        new Chart(document.getElementById('barChart'), {
+            type: 'bar',
+            data: {
+                labels: attempts.map((a, i) => `Exam ${i + 1}`).reverse(),
+                datasets: [{
+                    label: 'Score',
+                    data: attempts.map(a => a.rank_score).reverse(),
+                    backgroundColor: attempts.map(a => a.rank_score >= 75 ? 'rgba(16,185,129,0.6)' : a.rank_score >= 45 ? 'rgba(99,102,241,0.6)' : 'rgba(239,68,68,0.6)').reverse(),
+                    borderColor: attempts.map(a => a.rank_score >= 75 ? '#10b981' : a.rank_score >= 45 ? '#6366f1' : '#ef4444').reverse(),
+                    borderWidth: 2, borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, max: 120, grid: { color: gc() }, ticks: { color: tc() } },
+                    x: { grid: { display: false }, ticks: { color: tc() } }
+                }
+            }
+        });
+
+        // Line Chart
+        new Chart(document.getElementById('lineChart'), {
+            type: 'line',
+            data: {
+                labels: attempts.map((a, i) => `#${i + 1}`).reverse(),
+                datasets: [{
+                    label: 'Score', data: attempts.map(a => a.rank_score).reverse(),
+                    borderColor: '#8b5cf6', backgroundColor: 'rgba(139,92,246,0.1)',
+                    fill: true, tension: 0.4, borderWidth: 3, pointRadius: 4,
+                    pointBackgroundColor: '#8b5cf6'
+                }, {
+                    label: 'Accuracy', data: attempts.map(a => a.accuracy_percentage).reverse(),
+                    borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.05)',
+                    fill: true, tension: 0.4, borderWidth: 2, pointRadius: 3,
+                    pointBackgroundColor: '#10b981', borderDash: [5, 5]
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { labels: { color: tc(), font: { weight: '600' } } } },
+                scales: {
+                    y: { beginAtZero: true, max: 120, grid: { color: gc() }, ticks: { color: tc() } },
+                    x: { grid: { display: false }, ticks: { color: tc() } }
+                }
+            }
+        });
+
+        // Subject comparison
+        new Chart(document.getElementById('subjectCompareChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Avg Score', 'Best Score', 'Attempts'],
+                datasets: [
+                    {
+                        label: '🐍 Python',
+                        data: [{{ data.python_avg | round(1) }}, {{ data.python_best | round(1) }}, {{ data.python_count }}],
+            backgroundColor: 'rgba(99,102,241,0.6)', borderColor: '#6366f1', borderWidth: 2, borderRadius: 6
+                    },
+            {
+                label: '⚙️ C',
+                data: [{{ data.c_avg | round(1) }}, {{ data.c_best | round(1) }}, {{ data.c_count }}],
+            backgroundColor: 'rgba(245,158,11,0.6)', borderColor: '#f59e0b', borderWidth: 2, borderRadius: 6
+                    }
+                ]
+            },
+            options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: tc(), font: { weight: '600' } } } },
+            scales: {
+                y: { beginAtZero: true, grid: { color: gc() }, ticks: { color: tc() } },
+                x: { grid: { display: false }, ticks: { color: tc() } }
+            }
+        }
+        });
+    </script>
+</body>
+
+</html>

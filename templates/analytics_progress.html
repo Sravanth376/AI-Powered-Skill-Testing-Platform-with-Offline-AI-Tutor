@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Timeline — Adaptive Assessment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a1a;
+            --bg-secondary: #111128;
+            --bg-card: rgba(255, 255, 255, 0.04);
+            --bg-card-hover: rgba(255, 255, 255, 0.08);
+            --glass: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #f0f0ff;
+            --text-secondary: #8b8ba7;
+            --text-muted: #5a5a7a;
+            --accent-1: #6366f1;
+            --accent-2: #8b5cf6;
+            --accent-3: #a855f7;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --glow-primary: rgba(99, 102, 241, 0.3);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-card: rgba(0, 0, 0, 0.02);
+            --bg-card-hover: rgba(0, 0, 0, 0.05);
+            --glass: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(0, 0, 0, 0.1);
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --glow-primary: rgba(99, 102, 241, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 40% 30%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 60% 70%, rgba(16, 185, 129, 0.06) 0%, transparent 50%);
+            animation: bgFloat 20s ease-in-out infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes bgFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0)
+            }
+
+            33% {
+                transform: translate(-2%, 1%)
+            }
+
+            66% {
+                transform: translate(1%, -1%)
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.05)
+            }
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 26, 0.8);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 0 24px;
+        }
+
+        [data-theme="light"] .navbar {
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        .navbar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            text-decoration: none;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+            background: var(--bg-card);
+        }
+
+        .nav-link.active {
+            color: var(--accent-1);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .theme-toggle {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: var(--bg-card);
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent-1);
+        }
+
+        .analytics-nav {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 0 24px;
+            overflow-x: auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .analytics-nav::-webkit-scrollbar {
+            height: 0;
+        }
+
+        .analytics-nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 4px;
+        }
+
+        .analytics-tab {
+            padding: 14px 20px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .analytics-tab:hover {
+            color: var(--text-primary);
+            background: var(--bg-card);
+        }
+
+        .analytics-tab.active {
+            color: var(--accent-1);
+            border-bottom-color: var(--accent-1);
+            background: rgba(99, 102, 241, 0.08);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-header {
+            margin-bottom: 36px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .page-title {
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent-1));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-top: 8px;
+        }
+
+        .section {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 24px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        /* Milestones */
+        .milestones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .milestone {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+            animation: fadeInUp 0.5s ease both;
+        }
+
+        .milestone:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px var(--glow-primary);
+            border-color: var(--accent-1);
+        }
+
+        .milestone::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-3));
+        }
+
+        .milestone.achieved::before {
+            background: linear-gradient(90deg, var(--success), #34d399);
+        }
+
+        .milestone-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .milestone-title {
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .milestone-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .milestone-badge {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-achieved {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+        }
+
+        .badge-pending {
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent-1), var(--accent-3), var(--success));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.5s ease both;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -33px;
+            top: 4px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent-1);
+            border: 3px solid var(--bg-primary);
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 16px 20px;
+            transition: all 0.3s;
+        }
+
+        .timeline-content:hover {
+            border-color: var(--accent-1);
+            background: var(--bg-card-hover);
+        }
+
+        .timeline-date {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .timeline-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin: 4px 0;
+        }
+
+        .timeline-details {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .milestones-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="{{ url_for('dashboard') }}" class="logo">◆ AdaptiveExam</a>
+            <div class="nav-links">
+                <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+                <a href="{{ url_for('analytics') }}" class="nav-link active">Analytics</a>
+                <a href="{{ url_for('leaderboard') }}" class="nav-link">Leaderboard</a>
+                <a href="{{ url_for('history') }}" class="nav-link">History</a>
+                <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙</button>
+                <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
+            </div>
+        </div>
+    </nav>
+    <div class="analytics-nav">
+        <div class="analytics-nav-content">
+            <a href="{{ url_for('analytics') }}" class="analytics-tab">📊 Overview</a>
+            <a href="{{ url_for('analytics_performance') }}" class="analytics-tab">📈 Performance</a>
+            <a href="{{ url_for('analytics_progress') }}" class="analytics-tab active">📅 Progress</a>
+            <a href="{{ url_for('analytics_topics') }}" class="analytics-tab">📚 Topics</a>
+            <a href="{{ url_for('analytics_recommendations') }}" class="analytics-tab">💡 Study Plan</a>
+            <a href="{{ url_for('analytics_compare') }}" class="analytics-tab">⚖️ Compare</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Progress Timeline</h1>
+            <p class="page-subtitle">Track your learning journey and milestones</p>
+        </div>
+
+        <!-- Milestones -->
+        <div class="section">
+            <h2 class="section-title">🏆 Milestones</h2>
+            <div class="milestones-grid">
+                <div class="milestone {% if data.total_attempts >= 1 %}achieved{% endif %}"
+                    style="animation-delay:0.1s">
+                    <div class="milestone-icon">🎯</div>
+                    <div class="milestone-title">First Attempt</div>
+                    <div class="milestone-desc">Complete your first exam</div>
+                    <span
+                        class="milestone-badge {% if data.total_attempts >= 1 %}badge-achieved{% else %}badge-pending{% endif %}">
+                        {% if data.total_attempts >= 1 %}✓ Achieved{% else %}Pending{% endif %}
+                    </span>
+                </div>
+                <div class="milestone {% if data.total_attempts >= 5 %}achieved{% endif %}"
+                    style="animation-delay:0.2s">
+                    <div class="milestone-icon">🔥</div>
+                    <div class="milestone-title">Streak Builder</div>
+                    <div class="milestone-desc">Complete 5 exams</div>
+                    <span
+                        class="milestone-badge {% if data.total_attempts >= 5 %}badge-achieved{% else %}badge-pending{% endif %}">
+                        {% if data.total_attempts >= 5 %}✓ Achieved{% else %}{{ data.total_attempts }}/5{% endif %}
+                    </span>
+                </div>
+                <div class="milestone {% if data.best_score >= 75 %}achieved{% endif %}" style="animation-delay:0.3s">
+                    <div class="milestone-icon">⭐</div>
+                    <div class="milestone-title">High Scorer</div>
+                    <div class="milestone-desc">Score above 75 points</div>
+                    <span
+                        class="milestone-badge {% if data.best_score >= 75 %}badge-achieved{% else %}badge-pending{% endif %}">
+                        {% if data.best_score >= 75 %}✓ Achieved{% else %}Best: {{ data.best_score|round(0)|int }}{%
+                        endif %}
+                    </span>
+                </div>
+                <div class="milestone {% if data.total_attempts >= 10 %}achieved{% endif %}"
+                    style="animation-delay:0.4s">
+                    <div class="milestone-icon">🏅</div>
+                    <div class="milestone-title">Dedicated Learner</div>
+                    <div class="milestone-desc">Complete 10 exams</div>
+                    <span
+                        class="milestone-badge {% if data.total_attempts >= 10 %}badge-achieved{% else %}badge-pending{% endif %}">
+                        {% if data.total_attempts >= 10 %}✓ Achieved{% else %}{{ data.total_attempts }}/10{% endif %}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="two-column">
+            <div class="section" style="animation-delay:0.4s">
+                <h2 class="section-title">📈 Score Progression</h2>
+                <div class="chart-container">
+                    <canvas id="scoreChart"></canvas>
+                </div>
+            </div>
+            <div class="section" style="animation-delay:0.5s">
+                <h2 class="section-title">🎯 Accuracy Trend</h2>
+                <div class="chart-container">
+                    <canvas id="accuracyChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="two-column">
+            <div class="section" style="animation-delay:0.6s">
+                <h2 class="section-title">📊 Subject Distribution</h2>
+                <div class="chart-container">
+                    <canvas id="subjectPie"></canvas>
+                </div>
+            </div>
+            <div class="section" style="animation-delay:0.7s">
+                <h2 class="section-title">📅 Attempt Timeline</h2>
+                <div class="timeline">
+                    {% for attempt in data.recent_attempts[:6] %}
+                    <div class="timeline-item" style="animation-delay: {{ 0.7 + loop.index * 0.1 }}s">
+                        <div class="timeline-dot"
+                            style="background: {% if attempt.rank_score >= 75 %}var(--success){% elif attempt.rank_score >= 45 %}var(--accent-1){% else %}var(--danger){% endif %};">
+                        </div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">{{ attempt.created_at[:10] }}</div>
+                            <div class="timeline-title">{% if attempt.subject == 'python' %}🐍 Python{% else %}⚙️ C{%
+                                endif %} — {{ attempt.rank_category }}</div>
+                            <div class="timeline-details">
+                                <span>Score: <strong>{{ attempt.rank_score|round(1) }}</strong></span>
+                                <span>Accuracy: <strong>{{ attempt.accuracy_percentage|round(0)|int }}%</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('analytics-theme', next);
+            document.getElementById('themeBtn').textContent = next === 'dark' ? '🌙' : '☀️';
+        }
+        (function () { const s = localStorage.getItem('analytics-theme') || 'dark'; document.documentElement.setAttribute('data-theme', s); const b = document.getElementById('themeBtn'); if (b) b.textContent = s === 'dark' ? '🌙' : '☀️'; })();
+
+        const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+        const gc = () => isDark() ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)';
+        const tc = () => isDark() ? '#8b8ba7' : '#64748b';
+
+        const attempts = {{ data.recent_attempts| tojson }};
+        const labels = attempts.map((a, i) => `#${i + 1}`).reverse();
+
+        // Score progression
+        new Chart(document.getElementById('scoreChart'), {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Score', data: attempts.map(a => a.rank_score).reverse(),
+                    borderColor: '#6366f1', backgroundColor: 'rgba(99,102,241,0.1)',
+                    fill: true, tension: 0.4, borderWidth: 3, pointRadius: 5,
+                    pointBackgroundColor: '#6366f1', pointBorderColor: isDark() ? '#0a0a1a' : '#fff', pointBorderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, max: 120, grid: { color: gc() }, ticks: { color: tc() } },
+                    x: { grid: { display: false }, ticks: { color: tc() } }
+                }
+            }
+        });
+
+        // Accuracy trend
+        new Chart(document.getElementById('accuracyChart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Accuracy %', data: attempts.map(a => a.accuracy_percentage).reverse(),
+                    backgroundColor: attempts.map(a =>
+                        a.accuracy_percentage >= 75 ? 'rgba(16,185,129,0.6)' :
+                            a.accuracy_percentage >= 50 ? 'rgba(245,158,11,0.6)' : 'rgba(239,68,68,0.6)'
+                    ).reverse(),
+                    borderRadius: 8, borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, max: 100, grid: { color: gc() }, ticks: { color: tc() } },
+                    x: { grid: { display: false }, ticks: { color: tc() } }
+                }
+            }
+        });
+
+        // Subject distribution
+        new Chart(document.getElementById('subjectPie'), {
+            type: 'doughnut',
+            data: {
+                labels: ['🐍 Python', '⚙️ C'],
+                datasets: [{
+                    data: [{{ data.python_count }}, {{ data.c_count }}],
+            backgroundColor: ['rgba(99,102,241,0.8)', 'rgba(245,158,11,0.8)'],
+            borderColor: isDark() ? '#0a0a1a' : '#fff', borderWidth: 3, hoverOffset: 10
+        }]
+            },
+            options: {
+            responsive: true, maintainAspectRatio: false, cutout: '65%',
+            plugins: { legend: { position: 'bottom', labels: { color: tc(), padding: 20, font: { weight: '600' } } } }
+        }
+        });
+    </script>
+</body>
+
+</html>

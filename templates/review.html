@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - Answer Review</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: #e2e8f0;
+            padding: 24px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(168, 85, 247, 0.07) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .header-title {
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.04);
+            color: #94a3b8;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .filter-btn:hover {
+            border-color: rgba(99, 102, 241, 0.4);
+            background: rgba(99, 102, 241, 0.08);
+            color: #e2e8f0;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Summary bar */
+        .summary {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 20px 28px;
+            margin-bottom: 28px;
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .summary-item {
+            text-align: center;
+        }
+
+        .summary-value {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .summary-label {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        /* Question Card */
+        .question-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            animation: fadeIn 0.4s ease backwards;
+        }
+
+        .question-card.hidden {
+            display: none;
+        }
+
+        .question-header {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+
+        .question-number {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .question-number.correct {
+            background: rgba(16, 185, 129, 0.15);
+            color: #6ee7b7;
+        }
+
+        .question-number.wrong {
+            background: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+        }
+
+        .question-meta {
+            flex: 1;
+        }
+
+        .question-badges {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-topic {
+            background: rgba(99, 102, 241, 0.15);
+            color: #a5b4fc;
+        }
+
+        .badge-level {
+            background: rgba(255, 255, 255, 0.06);
+            color: #94a3b8;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-correct {
+            background: rgba(16, 185, 129, 0.15);
+            color: #6ee7b7;
+        }
+
+        .status-wrong {
+            background: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+        }
+
+        .question-text {
+            font-size: 17px;
+            font-weight: 500;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+        }
+
+        /* Answers */
+        .answers-section {
+            display: grid;
+            gap: 10px;
+        }
+
+        .answer-option {
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.02);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s;
+        }
+
+        .answer-option.selected {
+            border-color: rgba(99, 102, 241, 0.3);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .answer-option.correct {
+            border-color: rgba(16, 185, 129, 0.4);
+            background: rgba(16, 185, 129, 0.08);
+        }
+
+        .answer-option.wrong {
+            border-color: rgba(239, 68, 68, 0.4);
+            background: rgba(239, 68, 68, 0.08);
+        }
+
+        .option-letter {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.06);
+            flex-shrink: 0;
+        }
+
+        .answer-option.correct .option-letter {
+            background: #10b981;
+            color: white;
+        }
+
+        .answer-option.wrong .option-letter {
+            background: #ef4444;
+            color: white;
+        }
+
+        .option-text {
+            flex: 1;
+            font-size: 15px;
+        }
+
+        .option-icon {
+            font-size: 18px;
+        }
+
+        /* Explanation */
+        .explanation {
+            margin-top: 16px;
+            padding: 16px 20px;
+            background: rgba(99, 102, 241, 0.06);
+            border-radius: 12px;
+            border-left: 4px solid #6366f1;
+        }
+
+        .explanation-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #818cf8;
+            margin-bottom: 8px;
+        }
+
+        .explanation-text {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #94a3b8;
+        }
+
+        /* Back button */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(99, 102, 241, 0.4);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1 class="header-title">📋 Answer Review</h1>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterQuestions('all')">All</button>
+                    <button class="filter-btn" onclick="filterQuestions('correct')">✓ Correct</button>
+                    <button class="filter-btn" onclick="filterQuestions('wrong')">✗ Wrong</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary">
+            <div class="summary-item">
+                <div class="summary-value">{{ questions|length }}</div>
+                <div class="summary-label">Total Questions</div>
+            </div>
+            <div class="summary-item">
+                <div class="summary-value" style="color: #6ee7b7;">
+                    {{ questions|selectattr('is_correct')|list|length }}
+                </div>
+                <div class="summary-label">Correct</div>
+            </div>
+            <div class="summary-item">
+                <div class="summary-value" style="color: #fca5a5;">
+                    {{ questions|rejectattr('is_correct')|list|length }}
+                </div>
+                <div class="summary-label">Wrong</div>
+            </div>
+        </div>
+
+        {% for q in questions %}
+        <div class="question-card" data-status="{{ 'correct' if q.is_correct else 'wrong' }}">
+            <div class="question-header">
+                <div class="question-number {{ 'correct' if q.is_correct else 'wrong' }}">
+                    {{ q.question_no }}
+                </div>
+                <div class="question-meta">
+                    <div class="question-badges">
+                        <span class="badge badge-topic">{{ q.topic|title }}</span>
+                        <span class="badge badge-level">{{ q.level|upper }}</span>
+                        <span class="status-badge {{ 'status-correct' if q.is_correct else 'status-wrong' }}">
+                            <span>{{ '✓' if q.is_correct else '✗' }}</span>
+                            <span>{{ 'Correct' if q.is_correct else 'Incorrect' }}</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-text">{{ q.question }}</div>
+
+            <div class="answers-section">
+                {% for letter, text in q.options.items() %}
+                <div class="answer-option
+                    {% if letter == q.selected_answer and letter == q.correct_answer %}correct
+                    {% elif letter == q.selected_answer %}wrong
+                    {% elif letter == q.correct_answer %}correct
+                    {% endif %}">
+                    <div class="option-letter">{{ letter }}</div>
+                    <div class="option-text">{{ text }}</div>
+                    {% if letter == q.selected_answer and letter == q.correct_answer %}
+                    <span class="option-icon">✓</span>
+                    {% elif letter == q.selected_answer %}
+                    <span class="option-icon">✗</span>
+                    {% elif letter == q.correct_answer %}
+                    <span class="option-icon">✓</span>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+            {% if not q.is_correct %}
+            <div class="explanation">
+                <div class="explanation-title">💡 Explanation</div>
+                <div class="explanation-text">
+                    You selected <strong>{{ q.selected_answer }}</strong>, but the correct answer is <strong>{{
+                        q.correct_answer }}</strong>.
+                    Review the topic <strong>{{ q.topic }}</strong> to strengthen your understanding.
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <div style="text-align: center; margin-top: 32px;">
+            <a href="{{ url_for('result') }}" class="back-btn">
+                <span>←</span>
+                <span>Back to Results</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function filterQuestions(filter) {
+            const cards = document.querySelectorAll('.question-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            cards.forEach(card => {
+                if (filter === 'all') {
+                    card.classList.remove('hidden');
+                } else if (filter === 'correct') {
+                    card.classList.toggle('hidden', card.dataset.status !== 'correct');
+                } else if (filter === 'wrong') {
+                    card.classList.toggle('hidden', card.dataset.status !== 'wrong');
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

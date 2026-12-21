@@ -1,0 +1,8 @@
+flask
+flask-session
+werkzeug
+ctransformers
+faiss-cpu
+sentence-transformers
+huggingface_hub
+numpy

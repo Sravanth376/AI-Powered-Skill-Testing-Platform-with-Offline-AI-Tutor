@@ -1,0 +1,151 @@
+question_id,level,topic,question,option_a,option_b,option_c,option_d,correct_answer
+C001,easy,basics,Which of the following is the correct syntax to print in C?,echo(),print(),printf(),display(),C
+C002,easy,datatypes,Which data type is used to store whole numbers in C?,float,int,char,double,B
+C003,easy,basics,What is the correct file extension for C programs?,.c,.cpp,.py,.java,A
+C004,easy,operators,Which operator is used for addition in C?,+,*,/,-,A
+C005,easy,basics,What is the entry point of a C program?,start(),main(),begin(),run(),B
+C006,easy,datatypes,Which keyword is used to declare a constant?,const,final,static,readonly,A
+C007,easy,basics,What symbol ends a statement in C?,.,;,:,!,B
+C008,easy,operators,Which operator checks equality in C?,=,==,!=,<>,B
+C009,easy,basics,What is used for single-line comments in C?,//,#,/*,--,A
+C010,easy,datatypes,Which data type stores single characters?,string,char,text,letter,B
+C011,easy,basics,Which header file is needed for printf()?,<iostream>,<stdio.h>,<stdlib.h>,<string.h>,B
+C012,easy,operators,What is the modulus operator in C?,/,%,//,mod,B
+C013,easy,basics,What does scanf() do?,Prints output,Reads input,Calculates,Stores data,B
+C014,easy,datatypes,Which format specifier is for integers?,%s,%d,%f,%c,B
+C015,easy,operators,Which operator performs logical AND?,&,&&,AND,and,B
+C016,easy,basics,What is the size of int typically?,1 byte,2 bytes,4 bytes,8 bytes,C
+C017,easy,datatypes,Which type stores decimal numbers?,int,float,char,void,B
+C018,easy,basics,What does return 0 indicate?,Error,Success,Failure,Continue,B
+C019,easy,operators,What does ++ operator do?,Decrement,Increment,Multiply,Divide,B
+C020,easy,basics,Which loop checks condition first?,for,while,do-while,repeat,B
+C021,easy,datatypes,What is %c used for?,Integer,Float,Character,String,C
+C022,easy,basics,What keyword exits a loop?,stop,exit,break,end,C
+C023,easy,operators,What is != operator?,Not equal,Assignment,Less than,Greater than,A
+C024,easy,basics,What does #include do?,Declares,Imports library,Comments,Defines,B
+C025,easy,datatypes,Which stores largest integers?,short,int,long,char,C
+C026,easy,basics,What is \n used for?,Tab,Space,Newline,Escape,C
+C027,easy,operators,What does -- do?,Increment,Decrement,Multiply,Divide,B
+C028,easy,basics,What is syntax for if statement?,if(),if[],if{},if<>,A
+C029,easy,datatypes,What is void type?,Empty,Integer,Character,Boolean,A
+C030,easy,basics,What does continue do?,Exits loop,Skips iteration,Stops program,Restarts,B
+C031,easy,operators,What is || operator?,Logical OR,Logical AND,Not equal,Assignment,A
+C032,easy,basics,What is else used for?,Loop,Alternative,Function,Variable,B
+C033,easy,datatypes,What is %s for?,Integer,Character,String,Float,C
+C034,easy,basics,What is switch used for?,Loops,Multiple conditions,Functions,Arrays,B
+C035,easy,operators,What does / operator do?,Modulus,Division,Multiply,Subtract,B
+C036,easy,basics,What is default in switch?,First case,Last case,Else clause,Default case,D
+C037,easy,datatypes,What is sizeof() for?,Type casting,Getting size,Allocation,Comparison,B
+C038,easy,basics,What is case in switch?,Condition,Option,Loop,Function,B
+C039,easy,operators,What is > operator?,Greater than,Less than,Equal to,Not equal,A
+C040,easy,basics,What does while loop need?,Condition,Counter,Array,Pointer,A
+I041,intermediate,arrays,How to declare array?,int arr(),int arr[],int arr{},int *arr,B
+I042,intermediate,pointers,What is & operator?,Address of,Value of,Pointer,Reference,A
+I043,intermediate,arrays,What is array index start?,0,1,-1,Depends,A
+I044,intermediate,functions,How to pass array to function?,arr(),arr[],arr,&arr,C
+I045,intermediate,pointers,What is * with pointer?,Declaration,Dereference,Address,Increment,B
+I046,intermediate,strings,How are strings stored?,Array of char,Single char,String type,Text type,A
+I047,intermediate,functions,What is function prototype?,Definition,Declaration,Call,Implementation,B
+I048,intermediate,memory,What does malloc() do?,Frees memory,Allocates memory,Copies memory,Clears memory,B
+I049,intermediate,pointers,What is NULL pointer?,Zero address,Invalid,Empty,Undefined,A
+I050,intermediate,arrays,What is multidimensional array?,Array of arrays,Large array,Dynamic array,Pointer array,A
+I051,intermediate,strings,Which function copies strings?,copy(),strcpy(),strdup(),memcpy(),B
+I052,intermediate,functions,What is recursion?,Loop,Function calls itself,Iteration,Pointer use,B
+I053,intermediate,memory,What does free() do?,Allocates,Deallocates,Copies,Clears,B
+I054,intermediate,pointers,What is pointer arithmetic?,Math on pointers,Array access,Memory allocation,Type casting,A
+I055,intermediate,arrays,How to find array size?,length(),size(),sizeof()/sizeof(element),count(),C
+I056,intermediate,structures,How to define structure?,struct name{},class name{},type name{},object name{},A
+I057,intermediate,functions,What is call by value?,Passes copy,Passes address,Passes reference,Passes pointer,A
+I058,intermediate,pointers,What is double pointer?,**p,*p*,p**,p*p,A
+I059,intermediate,memory,What does calloc() do?,Allocates + initializes,Allocates only,Frees memory,Copies memory,A
+I060,intermediate,strings,Which gets string length?,len(),length(),strlen(),size(),C
+I061,intermediate,functions,What is static variable?,Global,Retains value,Constant,Temporary,B
+I062,intermediate,structures,How to access member?,->,.,::,#,B
+I063,intermediate,arrays,What is array decay?,Becomes pointer,Loses size,Changes type,Gets deleted,A
+I064,intermediate,pointers,What is void pointer?,Generic pointer,Empty pointer,Null pointer,Invalid pointer,A
+I065,intermediate,functions,What is inline function?,Macro,Expanded at call,External,Recursive,B
+I066,intermediate,memory,What does realloc() do?,Reallocates,Allocates,Frees,Copies,A
+I067,intermediate,strings,Which compares strings?,compare(),strcmp(),equals(),match(),B
+I068,intermediate,structures,What is typedef?,Type definition,Type declaration,Type cast,Type check,A
+I069,intermediate,pointers,What is const pointer?,Fixed address,Fixed value,Both,Neither,A
+I070,intermediate,arrays,What is VLA?,Variable Length Array,Very Large Array,Virtual Array,Vector Array,A
+H071,hard,fileio,What mode opens file for reading?,r,w,a,rb,A
+H072,hard,preprocessor,What does #define do?,Declares,Macro definition,Imports,Comments,B
+H073,hard,fileio,What is FILE*?,File pointer,File variable,File name,File content,A
+H074,hard,bitwise,What does & bitwise do?,AND operation,OR operation,XOR operation,NOT operation,A
+H075,hard,preprocessor,What is #ifdef?,Conditional compilation,Definition,Import,Macro,A
+H076,hard,fileio,What does fclose() do?,Opens file,Closes file,Reads file,Writes file,B
+H077,hard,bitwise,What does | operator do?,Bitwise OR,Bitwise AND,Bitwise XOR,Bitwise NOT,A
+H078,hard,preprocessor,What is macro?,Inline replacement,Function,Variable,Constant,A
+H079,hard,fileio,What is EOF?,End of file,Error,Empty file,Exit code,A
+H080,hard,bitwise,What does ^ do?,XOR,AND,OR,NOT,A
+H081,hard,unions,What is union?,Shares memory,Separate memory,Array,Structure,A
+H082,hard,preprocessor,What is #ifndef?,If not defined,If defined,Import,Define,A
+H083,hard,fileio,What does fprintf() do?,Reads file,Writes to file,Opens file,Closes file,B
+H084,hard,bitwise,What does << do?,Left shift,Right shift,Rotate,Swap,A
+H085,hard,enums,What is enum?,Enumeration,Array,Structure,Union,A
+H086,hard,preprocessor,What is __LINE__?,Current line,File name,Function,Macro,A
+H087,hard,fileio,What does fscanf() do?,Writes,Reads from file,Opens,Closes,B
+H088,hard,bitwise,What does >> do?,Right shift,Left shift,Rotate,Swap,A
+H089,hard,memory,What is memory leak?,Unreleased memory,Null pointer,Buffer overflow,Segmentation fault,A
+H090,hard,preprocessor,What is #undef?,Undefines macro,Defines,Imports,Comments,A
+H091,hard,fileio,What mode appends?,a,w,r,a+,A
+H092,hard,bitwise,What does ~ do?,Bitwise NOT,Bitwise AND,Bitwise OR,Bitwise XOR,A
+H093,hard,structures,What is structure padding?,Alignment bytes,Extra memory,Waste space,All of these,D
+H094,hard,preprocessor,What is ##?,Token pasting,Stringification,Concatenation,Macro,A
+H095,hard,fileio,What is fseek() for?,File positioning,Reading,Writing,Closing,A
+H096,hard,pointers,What is dangling pointer?,Points to freed memory,Null pointer,Valid pointer,Array pointer,A
+H097,hard,preprocessor,What is #?,Stringification,Token paste,Define,Include,A
+H098,hard,fileio,What does rewind() do?,Reset file position,Read file,Write file,Close file,A
+H099,hard,volatile,What is volatile?,Value can change,Constant,Static,Register,A
+H100,hard,fileio,What is binary mode?,rb/wb,r/w,a,text,A
+A101,advanced,linkedlist,What is linked list node?,Struct with pointer,Array element,Structure,Pointer,A
+A102,advanced,stack,What is LIFO?,Last In First Out,First In First Out,Random access,Sequential,A
+A103,advanced,queue,What is FIFO?,First In First Out,Last In First Out,Random,Stack,A
+A104,advanced,trees,What is binary tree?,2 children max,Multiple children,Single child,No children,A
+A105,advanced,graphs,What is graph?,Nodes + edges,Tree,Array,List,A
+A106,advanced,sorting,What is O(n^2) algorithm?,Bubble sort,Merge sort,Quick sort,Heap sort,A
+A107,advanced,searching,What is binary search complexity?,O(log n),O(n),O(n^2),O(1),A
+A108,advanced,hashing,What is hash function?,Maps key to index,Searches,Sorts,Encrypts,A
+A109,advanced,recursion,What is base case?,Stopping condition,Recursive call,Loop,Function,A
+A110,advanced,complexity,What is time complexity?,Performance measure,Space usage,Algorithm speed,All,A
+A111,advanced,linkedlist,What is doubly linked?,Two pointers,One pointer,Array,Stack,A
+A112,advanced,stack,What is stack overflow?,Too many pushes,Empty stack,Invalid operation,Memory leak,A
+A113,advanced,queue,What is circular queue?,Circular array,Linear queue,Stack,Deque,A
+A114,advanced,trees,What is BST property?,Left<Root<Right,Random,Balanced,Complete,A
+A115,advanced,graphs,What is DFS?,Depth First Search,Breadth First,Dijkstra,Binary,A
+A116,advanced,sorting,What is divide-conquer?,Merge sort,Bubble sort,Selection sort,Insertion sort,A
+A117,advanced,searching,What is linear search?,Sequential,Binary,Hash,Tree,A
+A118,advanced,hashing,What is collision?,Same hash value,Different keys,Hash error,Overflow,A
+A119,advanced,recursion,What is tail recursion?,Last operation,First operation,Middle,Loop,A
+A120,advanced,complexity,What is space complexity?,Memory usage,Time taken,Speed,Size,A
+X121,experienced,pointers,What does 'int (*(*foo)(void ))[3];' declare?,A function returning a pointer to an array of 3 ints,A pointer to an array of functions,An array of pointers to functions,A function returning an array,A
+X122,experienced,memory,What is memory fragmentation in C?,When memory is broken into small non-contiguous blocks,When malloc returns NULL,When a pointer points to freed memory,When stack space runs out,A
+X123,experienced,memory,"What is the consequence of dereferencing a pointer to an unaligned memory address on some architectures (e.g., ARM)?",Compiler warning,Bus error (SIGBUS),Segmentation fault (SIGSEGV),"Nothing, it's always safe",B
+X124,experienced,pointers,What is the difference between 'const char *p' and 'char * const p'?,First: string is constant; Second: pointer is constant,First: pointer is constant; Second: string is constant,Both mean the string cannot be changed,Both mean the pointer cannot be changed,A
+X125,experienced,preprocessor,Which preprocessor directive is used for token pasting?,#,##,###,#@,B
+X126,experienced,concurrency,Which POSIX library is standard for multithreading in C?,cthread,pthread,mthread,sys/thread,B
+X127,experienced,concurrency,What is a mutex used for?,To pass messages between threads,To protect shared resources from concurrent access,To spawn a new thread,To schedule thread execution,B
+X128,experienced,concurrency,"What condition occurs when two or more threads are blocked forever, waiting for each other?",Race condition,Deadlock,Livelock,Starvation,B
+X129,experienced,bitwise,How do you set the nth bit of a number `num`?,num | (1 << n),num & (1 << n),num ^ (1 << n),num = (1 << n),A
+X130,experienced,bitwise,How do you clear the nth bit of a number `num`?,num & ~(1 << n),num | ~(1 << n),num ^ (1 << n),num & (1 >> n),A
+X131,experienced,memory,Are local variables guaranteed to be initialized to 0?,Yes,"No, they contain garbage values",Depends on the compiler,Only in debug mode,B
+X132,experienced,volatile,What does the 'volatile' keyword tell the compiler?,"The variable may change unexpectedly, so do not optimize its reads/writes",The variable is constant,The variable is shared among threads,The variable should be stored in a register,A
+X133,experienced,memory,Which memory segment stores explicitly initialized global and static variables?,BSS segment,Data segment,Text segment,Heap,B
+X134,experienced,memory,Which memory segment stores uninitialized global and static variables?,BSS segment,Data segment,Text segment,Stack,A
+X135,experienced,pointers,What is a characteristic of a void pointer in C?,It can be dereferenced directly,It can hold the address of any data type,It cannot be cast,It inherently knows the size of data it points to,B
+X136,experienced,system,Which system call creates a new process by duplicating the calling process?,exec(),spawn(),fork(),clone(),C
+X137,experienced,system,What does fork() return to the parent process?,0,-1,The child's PID,1,C
+X138,experienced,system,Which family of functions replaces the current process image with a new one?,fork(),exec(),system(),popen(),B
+X139,experienced,preprocessor,What is stringification in macros?,Converting a macro argument into a string literal using #,Pasting two tokens,Converting int to string,Defining string constants,A
+X140,experienced,optimization,What does the 'restrict' keyword do in C99?,Prevents pointer arithmetic,"Promises the compiler that the pointer is the only way to access the object, allowing optimization",Restricts variable scope,Restricts read-write access,B
+X141,experienced,functions,What does setjmp() and longjmp() provide?,Standard function calls,Non-local goto (exceptions handling in C),Process forking,Memory allocation,B
+X142,experienced,types,What is the size of a union containing a double (8 bytes) and an int (4 bytes)?,12 bytes,4 bytes,8 bytes,Depends on endianness,C
+X143,experienced,structures,What is a bit-field in C?,A way to specify structure members using specific number of bits,A boolean array,A bitwise operation,A compressed string,A
+X144,experienced,types,Which header defines fixed-width integer types like uint32_t?,<stdint.h>,<types.h>,<stdlib.h>,<inttypes.h>,A
+X145,experienced,concurrency,What is an atomic operation?,An operation that completes in a single step and cannot be interrupted,A fast operation,A volatile read,A memory alignment,A
+X146,experienced,memory,What happens if you call free() on a pointer that does not point to dynamically allocated memory?,It ignores it securely,Undefined behavior (often a crash),It frees the stack memory,Returns -1,B
+X147,experienced,memory,"In standard C, what does realloc(ptr, 0) normally do if ptr is not NULL?",Does nothing,Frees the memory pointed to by ptr,Allocates 0 bytes,Throws an error,B
+X148,experienced,pointers,What is a memory leak analyzer tool commonly used for C programs on Linux?,gdb,gcc,valgrind,make,C
+X149,experienced,system,What is an orphaned process?,A process killed by user,A process whose parent has terminated while it is still running,A zombie process,A daemon,B
+X150,experienced,system,What does the volatile keyword combined with sig_atomic_t ensure?,Thread-safe increments,Safe access to variables modified within a signal handler,Faster loop execution,Atomic locks across processes,B

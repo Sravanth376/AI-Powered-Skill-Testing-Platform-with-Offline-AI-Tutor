@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topic Analysis — Adaptive Assessment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a1a;
+            --bg-secondary: #111128;
+            --bg-card: rgba(255, 255, 255, 0.04);
+            --bg-card-hover: rgba(255, 255, 255, 0.08);
+            --glass: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #f0f0ff;
+            --text-secondary: #8b8ba7;
+            --text-muted: #5a5a7a;
+            --accent-1: #6366f1;
+            --accent-2: #8b5cf6;
+            --accent-3: #a855f7;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --glow-primary: rgba(99, 102, 241, 0.3);
+            --glow-success: rgba(16, 185, 129, 0.3);
+            --glow-danger: rgba(239, 68, 68, 0.3);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-card: rgba(0, 0, 0, 0.02);
+            --bg-card-hover: rgba(0, 0, 0, 0.05);
+            --glass: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(0, 0, 0, 0.1);
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --glow-primary: rgba(99, 102, 241, 0.15);
+            --glow-success: rgba(16, 185, 129, 0.15);
+            --glow-danger: rgba(239, 68, 68, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 25% 55%, rgba(16, 185, 129, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 75% 35%, rgba(99, 102, 241, 0.06) 0%, transparent 50%);
+            animation: bgFloat 20s ease-in-out infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes bgFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0)
+            }
+
+            33% {
+                transform: translate(-2%, 1%)
+            }
+
+            66% {
+                transform: translate(1%, -1%)
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0
+            }
+
+            100% {
+                background-position: 200% 0
+            }
+        }
+
+        @keyframes ringFill {
+            from {
+                stroke-dashoffset: var(--ring-circumference)
+            }
+
+            to {
+                stroke-dashoffset: var(--ring-offset)
+            }
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 26, 0.8);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 0 24px;
+        }
+
+        [data-theme="light"] .navbar {
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        .navbar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            text-decoration: none;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+            background: var(--bg-card);
+        }
+
+        .nav-link.active {
+            color: var(--accent-1);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .theme-toggle {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: var(--bg-card);
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent-1);
+        }
+
+        .analytics-nav {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 0 24px;
+            overflow-x: auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .analytics-nav::-webkit-scrollbar {
+            height: 0;
+        }
+
+        .analytics-nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 4px;
+        }
+
+        .analytics-tab {
+            padding: 14px 20px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .analytics-tab:hover {
+            color: var(--text-primary);
+            background: var(--bg-card);
+        }
+
+        .analytics-tab.active {
+            color: var(--accent-1);
+            border-bottom-color: var(--accent-1);
+            background: rgba(99, 102, 241, 0.08);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-header {
+            margin-bottom: 36px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .page-title {
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent-1));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-top: 8px;
+        }
+
+        .section {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Topic Cards */
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .topic-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 0.5s ease both;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-1);
+            box-shadow: 0 8px 24px var(--glow-primary);
+        }
+
+        .topic-card.strength {
+            border-left: 3px solid var(--success);
+        }
+
+        .topic-card.strength:hover {
+            border-color: var(--success);
+            box-shadow: 0 8px 24px var(--glow-success);
+        }
+
+        .topic-card.weakness {
+            border-left: 3px solid var(--danger);
+        }
+
+        .topic-card.weakness:hover {
+            border-color: var(--danger);
+            box-shadow: 0 8px 24px var(--glow-danger);
+        }
+
+        .topic-ring {
+            position: relative;
+            width: 64px;
+            height: 64px;
+            flex-shrink: 0;
+        }
+
+        .topic-ring svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .ring-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.06);
+            stroke-width: 5;
+        }
+
+        .ring-fill {
+            fill: none;
+            stroke-width: 5;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1.5s ease;
+        }
+
+        .ring-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .topic-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topic-name {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .topic-stats {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .topic-stats span {
+            margin-right: 12px;
+        }
+
+        /* All Topics Table */
+        .all-topics-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .topic-row {
+            display: grid;
+            grid-template-columns: 1fr 100px 200px;
+            align-items: center;
+            padding: 14px 20px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid transparent;
+            transition: all 0.3s;
+            gap: 16px;
+        }
+
+        .topic-row:hover {
+            border-color: var(--glass-border);
+            background: var(--bg-card-hover);
+        }
+
+        .topic-row-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .topic-row-accuracy {
+            font-weight: 700;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .topic-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .topic-bar-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 1.2s ease;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topic-row {
+                grid-template-columns: 1fr 60px 1fr;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="{{ url_for('dashboard') }}" class="logo">◆ AdaptiveExam</a>
+            <div class="nav-links">
+                <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+                <a href="{{ url_for('analytics') }}" class="nav-link active">Analytics</a>
+                <a href="{{ url_for('leaderboard') }}" class="nav-link">Leaderboard</a>
+                <a href="{{ url_for('history') }}" class="nav-link">History</a>
+                <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙</button>
+                <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
+            </div>
+        </div>
+    </nav>
+    <div class="analytics-nav">
+        <div class="analytics-nav-content">
+            <a href="{{ url_for('analytics') }}" class="analytics-tab">📊 Overview</a>
+            <a href="{{ url_for('analytics_performance') }}" class="analytics-tab">📈 Performance</a>
+            <a href="{{ url_for('analytics_progress') }}" class="analytics-tab">📅 Progress</a>
+            <a href="{{ url_for('analytics_topics') }}" class="analytics-tab active">📚 Topics</a>
+            <a href="{{ url_for('analytics_recommendations') }}" class="analytics-tab">💡 Study Plan</a>
+            <a href="{{ url_for('analytics_compare') }}" class="analytics-tab">⚖️ Compare</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Topic Analysis</h1>
+            <p class="page-subtitle">Identify your strengths and areas for improvement</p>
+        </div>
+
+        <!-- Strengths & Weaknesses -->
+        <div class="two-col">
+            <div class="section">
+                <h2 class="section-title">💪 Strengths</h2>
+                <div class="topics-grid" style="grid-template-columns: 1fr;">
+                    {% for topic in data.strengths[:5] %}
+                    <div class="topic-card strength" style="animation-delay: {{ loop.index * 0.1 }}s">
+                        <div class="topic-ring">
+                            <svg viewBox="0 0 64 64">
+                                <circle class="ring-bg" cx="32" cy="32" r="27"></circle>
+                                <circle class="ring-fill" cx="32" cy="32" r="27" stroke="#10b981"
+                                    stroke-dasharray="{{ 2 * 3.14159 * 27 }}"
+                                    stroke-dashoffset="{{ 2 * 3.14159 * 27 * (1 - topic.accuracy / 100) }}"></circle>
+                            </svg>
+                            <div class="ring-text" style="color: #10b981;">{{ topic.accuracy|round(0)|int }}%</div>
+                        </div>
+                        <div class="topic-info">
+                            <div class="topic-name">{{ topic.topic }}</div>
+                            <div class="topic-stats">
+                                <span>{{ topic.correct }}/{{ topic.total }} correct</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <p style="text-align: center; color: var(--text-muted); padding: 30px;">Not enough data yet</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">🔴 Areas to Improve</h2>
+                <div class="topics-grid" style="grid-template-columns: 1fr;">
+                    {% for topic in data.weaknesses[:5] %}
+                    <div class="topic-card weakness" style="animation-delay: {{ loop.index * 0.1 }}s">
+                        <div class="topic-ring">
+                            <svg viewBox="0 0 64 64">
+                                <circle class="ring-bg" cx="32" cy="32" r="27"></circle>
+                                <circle class="ring-fill" cx="32" cy="32" r="27" stroke="#ef4444"
+                                    stroke-dasharray="{{ 2 * 3.14159 * 27 }}"
+                                    stroke-dashoffset="{{ 2 * 3.14159 * 27 * (1 - topic.accuracy / 100) }}"></circle>
+                            </svg>
+                            <div class="ring-text" style="color: #ef4444;">{{ topic.accuracy|round(0)|int }}%</div>
+                        </div>
+                        <div class="topic-info">
+                            <div class="topic-name">{{ topic.topic }}</div>
+                            <div class="topic-stats">
+                                <span>{{ topic.correct }}/{{ topic.total }} correct</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <p style="text-align: center; color: var(--text-muted); padding: 30px;">Great job! No weak areas
+                        identified</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- All Topics -->
+        <div class="section" style="animation-delay: 0.5s;">
+            <h2 class="section-title">📋 All Topics</h2>
+            <div class="all-topics-list">
+                {% for topic in data.all_topics %}
+                <div class="topic-row">
+                    <div class="topic-row-name">{{ topic.topic }}</div>
+                    <div class="topic-row-accuracy"
+                        style="color: {% if topic.accuracy >= 75 %}var(--success){% elif topic.accuracy >= 50 %}var(--warning){% else %}var(--danger){% endif %};">
+                        {{ topic.accuracy|round(0)|int }}%
+                    </div>
+                    <div class="topic-bar">
+                        <div class="topic-bar-fill"
+                            style="width: {{ topic.accuracy|round(0) }}%; background: {% if topic.accuracy >= 75 %}linear-gradient(90deg, #10b981, #34d399){% elif topic.accuracy >= 50 %}linear-gradient(90deg, #f59e0b, #fbbf24){% else %}linear-gradient(90deg, #ef4444, #f87171){% endif %};">
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <p style="text-align: center; color: var(--text-muted); padding: 30px;">Take some exams to see topic
+                    breakdown</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('analytics-theme', next);
+            document.getElementById('themeBtn').textContent = next === 'dark' ? '🌙' : '☀️';
+        }
+        (function () { const s = localStorage.getItem('analytics-theme') || 'dark'; document.documentElement.setAttribute('data-theme', s); const b = document.getElementById('themeBtn'); if (b) b.textContent = s === 'dark' ? '🌙' : '☀️'; })();
+    </script>
+</body>
+
+</html>
